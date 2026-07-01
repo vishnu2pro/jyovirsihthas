@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jyovirishthas — Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#0D2818;--green:#1A4A2E;--mid:#2E7D52;
+  --gold:#C9A84C;--gold2:#E8C96B;--cream:#F7F3EA;
+  --red:#C62828;--blue:#1565C0;--border:#E0E0E0;
+  --text:#1A1A1A;--muted:#757575;--bg:#EEF2EE;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);overflow:hidden;}
+
+/* LOGIN */
+#loginPage{position:fixed;inset:0;background:linear-gradient(160deg,var(--forest),var(--green));display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px;}
+.lbox{background:white;width:100%;max-width:400px;border-radius:6px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.35);}
+.lhead{background:linear-gradient(135deg,var(--forest),var(--green));padding:36px;text-align:center;}
+.llogo{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);font-weight:700;display:block;}
+.llogo span{font-style:italic;color:var(--cream);}
+.lsub{font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(247,243,234,0.4);margin-top:6px;}
+.lbody{padding:32px;}
+.lbl{display:block;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:500;}
+.linput{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:3px;font-family:'DM Sans',sans-serif;font-size:0.92rem;outline:none;transition:border 0.2s;margin-bottom:16px;}
+.linput:focus{border-color:var(--green);}
+.lbtn{width:100%;background:var(--forest);color:var(--gold);padding:13px;border:none;border-radius:3px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;}
+.lbtn:hover{background:var(--green);}
+.lerr{background:#FFEBEE;border:1px solid #FFCDD2;color:var(--red);font-size:0.8rem;padding:9px 13px;border-radius:3px;margin-bottom:14px;display:none;}
+.lhint{text-align:center;font-size:0.72rem;color:var(--muted);margin-top:16px;line-height:1.7;}
+.lhint b{color:var(--green);}
+
+/* APP */
+#app{display:none;height:100vh;flex-direction:column;}
+#app.show{display:flex;}
+
+/* TOPBAR */
+.tb{background:var(--forest);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;flex-shrink:0;box-shadow:0 2px 10px rgba(0,0,0,0.2);z-index:50;}
+.tb-l{display:flex;align-items:center;gap:14px;}
+.hmbg{background:none;border:none;cursor:pointer;color:rgba(247,243,234,0.55);font-size:1.3rem;display:none;padding:4px;}
+.tblogo{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold);font-weight:700;}
+.tblogo span{font-style:italic;color:var(--cream);}
+.tbbread{font-size:0.75rem;color:rgba(247,243,234,0.4);display:flex;align-items:center;gap:5px;}
+.tbbread .cur{color:var(--gold2);}
+.tb-r{display:flex;align-items:center;gap:12px;}
+.tbuser{font-size:0.75rem;color:rgba(247,243,234,0.5);}
+.tbuser strong{color:var(--gold);}
+.tblout{background:rgba(201,168,76,0.1);color:var(--gold);border:1px solid rgba(201,168,76,0.2);padding:6px 13px;border-radius:3px;font-size:0.7rem;letter-spacing:0.07em;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+.tblout:hover{background:rgba(201,168,76,0.22);}
+
+/* LAYOUT */
+.appbody{display:flex;flex:1;overflow:hidden;}
+
+/* SIDEBAR */
+.sb{width:222px;background:white;border-right:1px solid var(--border);flex-shrink:0;overflow-y:auto;transition:transform 0.3s;}
+.sbinner{padding:10px 0 24px;}
+.sbsec{padding:9px 16px 3px;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:#BDBDBD;margin-top:8px;}
+.ni{display:flex;align-items:center;gap:9px;padding:10px 16px;font-size:0.83rem;cursor:pointer;transition:all 0.16s;color:#555;border-left:3px solid transparent;}
+.ni:hover{background:#F2F8F4;color:var(--green);}
+.ni.active{background:rgba(26,74,46,0.09);color:var(--green);border-left-color:var(--green);font-weight:600;}
+.ni-icon{font-size:0.95rem;width:18px;text-align:center;flex-shrink:0;}
+.ni-lbl{flex:1;}
+.nibadge{background:var(--red);color:white;font-size:0.58rem;padding:2px 6px;border-radius:10px;font-weight:700;}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto;padding:24px;}
+
+/* PAGES */
+.pg{display:none;}
+.pg.on{display:block;}
+
+/* PAGE HEADER */
+.pghd{margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.pghd-l h2{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--forest);}
+.pghd-l h2 em{font-style:italic;color:var(--gold);}
+.pghd-l p{font-size:0.8rem;color:var(--muted);margin-top:2px;}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.sc{background:white;padding:16px 18px;border-radius:4px;border:1px solid var(--border);border-top:3px solid transparent;}
+.sc.c1{border-top-color:var(--green);}
+.sc.c2{border-top-color:var(--gold);}
+.sc.c3{border-top-color:var(--blue);}
+.sc.c4{border-top-color:var(--red);}
+.sc-icon{font-size:1.6rem;margin-bottom:7px;}
+.sc-n{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--forest);display:block;line-height:1;}
+.sc-l{font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-top:2px;}
+
+/* CARD */
+.card{background:white;border-radius:4px;border:1px solid var(--border);margin-bottom:16px;overflow:hidden;}
+.chd{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+.chd h3{font-family:'Playfair Display',serif;font-size:0.98rem;font-weight:600;color:var(--forest);}
+.cbd{padding:18px;}
+
+/* SITE TILES */
+.stiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.stile{border:1px solid var(--border);border-radius:4px;padding:18px;text-align:center;transition:all 0.22s;background:white;}
+.stile:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:0 5px 18px rgba(13,40,24,0.1);}
+.stile-icon{font-size:2.2rem;margin-bottom:8px;}
+.stile-name{font-family:'Playfair Display',serif;font-size:0.9rem;font-weight:600;color:var(--forest);margin-bottom:2px;}
+.stile-sub{font-size:0.7rem;color:var(--muted);margin-bottom:10px;}
+.stile-live{display:inline-block;padding:3px 10px;background:#E8F5E9;color:#1B5E20;border-radius:2px;font-size:0.64rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;}
+.stile-btns{display:flex;gap:7px;justify-content:center;}
+
+/* BUTTONS */
+.btn{padding:8px 16px;border:none;border-radius:3px;font-family:'DM Sans',sans-serif;font-size:0.76rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;transition:all 0.22s;display:inline-flex;align-items:center;gap:5px;}
+.bp{background:var(--forest);color:var(--gold);}
+.bp:hover{background:var(--green);}
+.bs{background:#2E7D32;color:white;}
+.bs:hover{background:#1B5E20;}
+.bd{background:var(--red);color:white;}
+.bd:hover{background:#B71C1C;}
+.bo{background:transparent;color:var(--forest);border:1.5px solid var(--border);}
+.bo:hover{border-color:var(--green);color:var(--green);}
+.bg{background:var(--gold);color:var(--forest);}
+.bg:hover{background:var(--gold2);}
+.bbl{background:var(--blue);color:white;}
+.bbl:hover{background:#0D47A1;}
+.bsm{padding:5px 11px;font-size:0.68rem;}
+.bback{background:rgba(13,40,24,0.07);color:var(--forest);border:1px solid rgba(13,40,24,0.14);}
+.bback:hover{background:rgba(13,40,24,0.13);}
+
+/* FORM */
+.fr{margin-bottom:14px;}
+.fr label{display:block;font-size:0.68rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;font-weight:500;}
+.fr input,.fr select,.fr textarea{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:3px;font-family:'DM Sans',sans-serif;font-size:0.86rem;color:var(--text);outline:none;transition:border 0.2s;}
+.fr input:focus,.fr select:focus,.fr textarea:focus{border-color:var(--green);}
+.fr textarea{resize:vertical;min-height:80px;}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{background:#F5FAF5;padding:9px 13px;text-align:left;font-size:0.68rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);font-weight:600;}
+.tbl td{padding:10px 13px;border-bottom:1px solid #F0F5F0;font-size:0.83rem;vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:#FAFDF9;}
+.bdg{display:inline-block;padding:2px 8px;border-radius:2px;font-size:0.63rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;}
+.bg2{background:#E8F5E9;color:#1B5E20;}
+.by{background:#FFF8E1;color:#F57F17;}
+.br2{background:#FFEBEE;color:#C62828;}
+.bb{background:#E3F2FD;color:#1565C0;}
+.arow{display:flex;gap:5px;}
+
+/* TOGGLE */
+.tog{position:relative;display:inline-block;width:38px;height:21px;}
+.tog input{opacity:0;width:0;height:0;}
+.togsl{position:absolute;cursor:pointer;inset:0;background:#CCC;border-radius:21px;transition:.3s;}
+.togsl::before{position:absolute;content:"";height:15px;width:15px;left:3px;bottom:3px;background:white;border-radius:50%;transition:.3s;}
+.tog input:checked + .togsl{background:var(--green);}
+.tog input:checked + .togsl::before{transform:translateX(17px);}
+
+/* ENQUIRY CARDS */
+.eqcard{background:white;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:4px;padding:14px 16px;margin-bottom:10px;transition:all 0.2s;}
+.eqcard.blue{border-left-color:var(--blue);}
+.eqcard.read{border-left-color:#CCC;opacity:0.7;}
+.eqtop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+.eqname{font-weight:600;font-size:0.9rem;color:var(--forest);}
+.eqmeta{font-size:0.72rem;color:var(--muted);margin-top:2px;}
+.eqdate{font-size:0.7rem;color:var(--muted);flex-shrink:0;}
+.eqmsg{font-size:0.8rem;color:#555;line-height:1.6;margin-bottom:10px;}
+.eqactions{display:flex;gap:7px;flex-wrap:wrap;align-items:center;}
+.eqstatus{font-size:0.7rem;color:var(--muted);font-style:italic;}
+
+/* REPLY MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-bg.open{display:flex;}
+.modal{background:white;border-radius:6px;width:100%;max-width:520px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.25);}
+.modal-hd{background:var(--forest);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;}
+.modal-hd h3{font-family:'Playfair Display',serif;color:var(--gold);font-size:1rem;}
+.modal-close{background:none;border:none;color:rgba(247,243,234,0.6);font-size:1.4rem;cursor:pointer;line-height:1;}
+.modal-close:hover{color:var(--gold);}
+.modal-bd{padding:22px;}
+.modal-to{font-size:0.82rem;color:var(--muted);margin-bottom:14px;padding:8px 12px;background:#F5F5F5;border-radius:3px;}
+.modal-to strong{color:var(--forest);}
+.reply-area{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:3px;font-family:'DM Sans',sans-serif;font-size:0.88rem;min-height:120px;resize:vertical;outline:none;transition:border 0.2s;}
+.reply-area:focus{border-color:var(--green);}
+.modal-ft{padding:14px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;}
+
+/* UPLOAD GUIDE */
+.upload-steps{counter-reset:steps;}
+.upload-step{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #F0F5F0;}
+.upload-step:last-child{border-bottom:none;}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--forest);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:0.9rem;flex-shrink:0;}
+.step-info h4{font-size:0.88rem;font-weight:600;color:var(--forest);margin-bottom:3px;}
+.step-info p{font-size:0.8rem;color:var(--muted);line-height:1.6;}
+.step-info a{color:var(--green);font-weight:600;text-decoration:none;}
+.step-info a:hover{text-decoration:underline;}
+.step-info code{background:#F0F5F0;color:var(--forest);padding:2px 7px;border-radius:3px;font-size:0.8rem;font-family:monospace;}
+.files-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:4px;}
+.file-chip{background:#F0F8F2;border:1px solid #C8E6C9;border-radius:3px;padding:8px 12px;font-size:0.8rem;color:var(--forest);font-weight:500;display:flex;align-items:center;gap:7px;}
+.tip-box{background:#FFF8E1;border:1px solid #FFE082;border-radius:4px;padding:12px 16px;font-size:0.82rem;color:#5D4037;line-height:1.7;margin-top:12px;}
+.tip-box b{color:var(--forest);}
+
+/* QA GRID */
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.qabtn{background:white;border:1px solid var(--border);border-radius:4px;padding:14px;text-align:center;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:500;color:var(--forest);}
+.qabtn:hover{border-color:var(--green);background:#F2F8F4;color:var(--green);}
+.qai{font-size:1.4rem;display:block;margin-bottom:5px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--forest);color:var(--gold);padding:12px 18px;border-radius:3px;font-size:0.82rem;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,0.2);z-index:9999;border-left:3px solid var(--gold);transform:translateY(70px);opacity:0;transition:all 0.3s;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* PWD BAR */
+.pwdbar{height:4px;border-radius:2px;margin-top:4px;transition:all 0.3s;width:0;}
+
+/* MOBILE */
+.sboverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:40;}
+@media(max-width:768px){
+  .sb{position:fixed;left:0;top:58px;height:calc(100% - 58px);z-index:45;transform:translateX(-100%);}
+  .sb.open{transform:translateX(0);}
+  .sboverlay.show{display:block;}
+  .hmbg{display:block;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .stiles,.qa{grid-template-columns:1fr;}
+  .f2,.f3{grid-template-columns:1fr;}
+  .main{padding:14px;}
+  .tbbread{display:none;}
+  .files-list{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+  <div class="lbox">
+    <div class="lhead">
+      <span class="llogo">Jyovirishthas <span>Admin</span></span>
+      <div class="lsub">Secure Control Panel</div>
+    </div>
+    <div class="lbody">
+      <div class="lerr" id="lerr">❌ Wrong username or password. Please try again.</div>
+      <label class="lbl">Username</label>
+      <input class="linput" type="text" id="lu" placeholder="admin" autocomplete="off">
+      <label class="lbl">Password</label>
+      <input class="linput" type="password" id="lp" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+      <button class="lbtn" onclick="doLogin()">🔐 Login to Dashboard</button>
+      <div class="lhint">Authorised personnel only.<br><small style="color:#bbb">Contact the administrator for login details</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <!-- TOPBAR -->
+  <div class="tb">
+    <div class="tb-l">
+      <button class="hmbg" onclick="toggleSB()">☰</button>
+      <div class="tblogo">Jyovirishthas <span>Admin</span></div>
+      <div class="tbbread"><span>›</span><span class="cur" id="bread">Dashboard</span></div>
+    </div>
+    <div class="tb-r">
+      <div class="tbuser">Logged in as <strong id="uname">admin</strong></div>
+      <button class="tblout" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="appbody">
+    <!-- SIDEBAR -->
+    <div class="sb" id="sb">
+      <div class="sbinner">
+        <div class="sbsec">Overview</div>
+        <div class="ni active" onclick="go('dashboard',this,'Dashboard')"><span class="ni-icon">🏠</span><span class="ni-lbl">Dashboard</span></div>
+        <div class="ni" onclick="go('enquiries',this,'Enquiries')"><span class="ni-icon">📬</span><span class="ni-lbl">Enquiries</span><span class="nibadge" id="nbadge">3</span></div>
+
+        <div class="sbsec">Websites</div>
+        <div class="ni" onclick="go('food',this,'Food Website')"><span class="ni-icon">🍛</span><span class="ni-lbl">Food Website</span></div>
+        <div class="ni" onclick="go('events',this,'Events Website')"><span class="ni-icon">🎉</span><span class="ni-lbl">Events Website</span></div>
+        <div class="ni" onclick="go('fashion',this,'Fashion Website')"><span class="ni-icon">👗</span><span class="ni-lbl">Fashion Website</span></div>
+
+        <div class="sbsec">Manage</div>
+        <div class="ni" onclick="go('contact',this,'Contact Details')"><span class="ni-icon">📞</span><span class="ni-lbl">Contact Details</span></div>
+        <div class="ni" onclick="go('offers',this,'Offers & Banners')"><span class="ni-icon">🏷️</span><span class="ni-lbl">Offers &amp; Banners</span></div>
+        <div class="ni" onclick="go('upload',this,'How to Upload')"><span class="ni-icon">🌐</span><span class="ni-lbl">How to Go Online</span></div>
+        <div class="ni" onclick="go('settings',this,'Settings')"><span class="ni-icon">⚙️</span><span class="ni-lbl">Settings</span></div>
+      </div>
+    </div>
+    <div class="sboverlay" id="sbo" onclick="closeSB()"></div>
+
+    <!-- MAIN -->
+    <div class="main" id="mainArea">
+
+      <!-- DASHBOARD -->
+      <div class="pg on" id="pg-dashboard">
+        <div class="pghd">
+          <div class="pghd-l"><h2>Welcome Back, <em>Admin</em> 👋</h2><p>Control all 3 Jyovirishthas websites from here</p></div>
+        </div>
+        <div class="stats">
+          <div class="sc c1"><div class="sc-icon">🍛</div><span class="sc-n">8</span><div class="sc-l">Food Menu Items</div></div>
+          <div class="sc c2"><div class="sc-icon">🎉</div><span class="sc-n">6</span><div class="sc-l">Event Services</div></div>
+          <div class="sc c3"><div class="sc-icon">👗</div><span class="sc-n">6</span><div class="sc-l">Fashion Looks</div></div>
+          <div class="sc c4"><div class="sc-icon">📬</div><span class="sc-n" id="enqcount">3</span><div class="sc-l">New Enquiries</div></div>
+        </div>
+        <div class="card">
+          <div class="chd"><h3>Your 3 Websites</h3></div>
+          <div class="cbd">
+            <div class="stiles">
+              <div class="stile">
+                <div class="stile-icon">🍛</div>
+                <div class="stile-name">Jyovirishthas Kitchen</div>
+                <div class="stile-sub">Food Delivery Website</div>
+                <div class="stile-live">● Live</div>
+                <div class="stile-btns">
+                  <button class="btn bo bsm" onclick="go('food',null,'Food Website')">✏️ Edit</button>
+                  <button class="btn bg bsm" onclick="showToast('Download & open jyovirishthas-food.html to preview!')">👁️ Preview</button>
+                </div>
+              </div>
+              <div class="stile">
+                <div class="stile-icon">🎉</div>
+                <div class="stile-name">Jyovirishthas Events</div>
+                <div class="stile-sub">Events &amp; Functions</div>
+                <div class="stile-live">● Live</div>
+                <div class="stile-btns">
+                  <button class="btn bo bsm" onclick="go('events',null,'Events Website')">✏️ Edit</button>
+                  <button class="btn bg bsm" onclick="showToast('Download & open jyovirishthas-events.html to preview!')">👁️ Preview</button>
+                </div>
+              </div>
+              <div class="stile">
+                <div class="stile-icon">👗</div>
+                <div class="stile-name">Jyovirishthas Couture</div>
+                <div class="stile-sub">Fashion Boutique</div>
+                <div class="stile-live">● Live</div>
+                <div class="stile-btns">
+                  <button class="btn bo bsm" onclick="go('fashion',null,'Fashion Website')">✏️ Edit</button>
+                  <button class="btn bg bsm" onclick="showToast('Download & open jyovirishthas-fashion.html to preview!')">👁️ Preview</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chd"><h3>Quick Actions</h3></div>
+          <div class="cbd">
+            <div class="qa">
+              <div class="qabtn" onclick="go('food',null,'Food Website')"><span class="qai">🍛</span>Edit Food Menu</div>
+              <div class="qabtn" onclick="go('events',null,'Events Website')"><span class="qai">🎉</span>Edit Events</div>
+              <div class="qabtn" onclick="go('fashion',null,'Fashion Website')"><span class="qai">👗</span>Edit Fashion</div>
+              <div class="qabtn" onclick="go('enquiries',null,'Enquiries')"><span class="qai">📬</span>View Enquiries</div>
+              <div class="qabtn" onclick="go('upload',null,'How to Upload')"><span class="qai">🌐</span>Go Online Guide</div>
+              <div class="qabtn" onclick="go('contact',null,'Contact Details')"><span class="qai">📞</span>Update Contact</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ENQUIRIES (FULLY FIXED - reread, reply, filter) -->
+      <div class="pg" id="pg-enquiries">
+        <div class="pghd">
+          <div class="pghd-l"><h2>Customer <em>Enquiries</em></h2><p>Messages from all 3 website contact forms — reply and manage here</p></div>
+          <button class="btn bback bsm" onclick="go('dashboard',null,'Dashboard')">← Back</button>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+          <button class="btn bp bsm" id="ftab-all" onclick="filterEnq('all')">All Messages</button>
+          <button class="btn bo bsm" id="ftab-new" onclick="filterEnq('new')">🔴 New (Unread)</button>
+          <button class="btn bo bsm" id="ftab-read" onclick="filterEnq('read')">✅ Already Read</button>
+          <button class="btn bo bsm" id="ftab-replied" onclick="filterEnq('replied')">📧 Replied</button>
+          <button class="btn bo bsm" style="margin-left:auto" onclick="markAllRead()">Mark All as Read</button>
+        </div>
+
+        <div id="enqContainer">
+          <!-- ENQUIRY 1 -->
+          <div class="eqcard" data-status="new" data-id="1">
+            <div class="eqtop">
+              <div>
+                <div class="eqname">📍 Priya Sharma <span class="bdg br2" style="font-size:0.6rem;margin-left:6px">New</span></div>
+                <div class="eqmeta">🎉 Event: Birthday Party &nbsp;·&nbsp; 80 Guests &nbsp;·&nbsp; 15 July 2026</div>
+              </div>
+              <div class="eqdate">Today 10:32 AM</div>
+            </div>
+            <div class="eqmsg">"Looking for a complete birthday package for my daughter's 18th. Need decoration, cake, food and photography. Please call me."</div>
+            <div class="eqactions">
+              <button class="btn bp bsm" onclick="openReply('1','Priya Sharma','priya@example.com')">📧 Reply</button>
+              <button class="btn bbl bsm" onclick="markRead('1')">✓ Mark Read</button>
+              <button class="btn bo bsm" onclick="toggleDetails('1')">👁️ View</button>
+              <button class="btn bd bsm" onclick="deleteEnq('1')">🗑️ Delete</button>
+              <span class="eqstatus" id="st-1"></span>
+            </div>
+            <div id="det-1" style="display:none;margin-top:12px;background:#F5FAF5;border-radius:3px;padding:12px;font-size:0.8rem;color:#555;">
+              <b>Phone:</b> +91 98XXX XXXXX &nbsp;|&nbsp; <b>Email:</b> priya@example.com<br>
+              <b>Budget:</b> Not specified &nbsp;|&nbsp; <b>Venue:</b> Home / Banquet Hall<br>
+              <b>Full Message:</b> Looking for a complete birthday package for my daughter's 18th. Need decoration, cake, food and photography.
+            </div>
+          </div>
+
+          <!-- ENQUIRY 2 -->
+          <div class="eqcard" data-status="new" data-id="2">
+            <div class="eqtop">
+              <div>
+                <div class="eqname">💍 Rahul &amp; Meena Verma <span class="bdg br2" style="font-size:0.6rem;margin-left:6px">New</span></div>
+                <div class="eqmeta">🎉 Event: Wedding &nbsp;·&nbsp; 300 Guests &nbsp;·&nbsp; 22 Nov 2026</div>
+              </div>
+              <div class="eqdate">Yesterday 3:15 PM</div>
+            </div>
+            <div class="eqmsg">"We want full wedding planning — mandap, catering, flowers, lighting and photo/video. Budget is flexible for quality."</div>
+            <div class="eqactions">
+              <button class="btn bp bsm" onclick="openReply('2','Rahul & Meena Verma','rahul@example.com')">📧 Reply</button>
+              <button class="btn bbl bsm" onclick="markRead('2')">✓ Mark Read</button>
+              <button class="btn bo bsm" onclick="toggleDetails('2')">👁️ View</button>
+              <button class="btn bd bsm" onclick="deleteEnq('2')">🗑️ Delete</button>
+              <span class="eqstatus" id="st-2"></span>
+            </div>
+            <div id="det-2" style="display:none;margin-top:12px;background:#F5FAF5;border-radius:3px;padding:12px;font-size:0.8rem;color:#555;">
+              <b>Phone:</b> +91 87XXX XXXXX &nbsp;|&nbsp; <b>Email:</b> rahul@example.com<br>
+              <b>Budget:</b> Flexible &nbsp;|&nbsp; <b>Guests:</b> 300<br>
+              <b>Full Message:</b> Full wedding planning — mandap, catering, flowers, lighting, photo/video.
+            </div>
+          </div>
+
+          <!-- ENQUIRY 3 -->
+          <div class="eqcard blue" data-status="new" data-id="3">
+            <div class="eqtop">
+              <div>
+                <div class="eqname">👗 Ananya Krishnan <span class="bdg bb" style="font-size:0.6rem;margin-left:6px">Fashion</span></div>
+                <div class="eqmeta">👗 Service: Home Visit &nbsp;·&nbsp; Bridal Lehenga &nbsp;·&nbsp; Chennai</div>
+              </div>
+              <div class="eqdate">2 days ago</div>
+            </div>
+            <div class="eqmsg">"Interested in a bespoke bridal lehenga. Can someone visit my home in Chennai next week for measurements?"</div>
+            <div class="eqactions">
+              <button class="btn bp bsm" onclick="openReply('3','Ananya Krishnan','ananya@example.com')">📧 Reply</button>
+              <button class="btn bbl bsm" onclick="markRead('3')">✓ Mark Read</button>
+              <button class="btn bo bsm" onclick="toggleDetails('3')">👁️ View</button>
+              <button class="btn bd bsm" onclick="deleteEnq('3')">🗑️ Delete</button>
+              <span class="eqstatus" id="st-3"></span>
+            </div>
+            <div id="det-3" style="display:none;margin-top:12px;background:#F0F5FF;border-radius:3px;padding:12px;font-size:0.8rem;color:#555;">
+              <b>Phone:</b> +91 76XXX XXXXX &nbsp;|&nbsp; <b>Email:</b> ananya@example.com<br>
+              <b>Location:</b> Chennai &nbsp;|&nbsp; <b>Type:</b> Bridal Lehenga<br>
+              <b>Full Message:</b> Bespoke bridal lehenga. Home visit for measurements next week.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REPLY MODAL -->
+      <div class="modal-bg" id="replyModal">
+        <div class="modal">
+          <div class="modal-hd">
+            <h3>📧 Send Reply</h3>
+            <button class="modal-close" onclick="closeReply()">✕</button>
+          </div>
+          <div class="modal-bd">
+            <div class="modal-to">Replying to: <strong id="replyTo">—</strong> &nbsp;|&nbsp; <span id="replyEmail">—</span></div>
+            <div class="fr"><label>Your Reply Message</label><textarea class="reply-area" id="replyText" placeholder="Type your reply message here...&#10;&#10;Example:&#10;Dear [Name],&#10;Thank you for contacting Jyovirishthas. We would be happy to assist you with your requirements. Please call us at +91 XXXXX XXXXX to discuss further details.&#10;&#10;Warm regards,&#10;Jyovirishthas Team"></textarea></div>
+          </div>
+          <div class="modal-ft">
+            <button class="btn bo" onclick="closeReply()">Cancel</button>
+            <button class="btn bs" onclick="sendReply()">📨 Send Reply</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOD WEBSITE -->
+      <div class="pg" id="pg-food">
+        <div class="pghd">
+          <div class="pghd-l"><h2>🍛 Food <em>Website</em></h2><p>Edit menu items, prices and restaurant names</p></div>
+          <button class="btn bback bsm" onclick="go('dashboard',null,'Dashboard')">← Back</button>
+        </div>
+        <div class="card">
+          <div class="chd"><h3>Menu Items</h3><button class="btn bp bsm" onclick="showDishForm()">+ Add Dish</button></div>
+          <div class="cbd" style="padding:0">
+            <table class="tbl">
+              <thead><tr><th>Dish</th><th>Restaurant</th><th>Price</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="menuBody">
+                <tr><td>🍛 Hyderabadi Chicken Biryani</td><td>Dum Pukht Kitchen</td><td>₹280</td><td>30 min</td><td><span class="bdg bg2">Active</span></td><td><div class="arow"><button class="btn bo bsm" onclick="editDish(this,'Hyderabadi Chicken Biryani','Dum Pukht Kitchen','280','30','🍛')">✏️</button><button class="btn bd bsm" onclick="delDish(this)">🗑️</button></div></td></tr>
+                <tr><td>🥘 Butter Chicken Masala</td><td>Punjab Da Dhaba</td><td>₹220</td><td>25 min</td><td><span class="bdg bg2">Active</span></td><td><div class="arow"><button class="btn bo bsm" onclick="editDish(this,'Butter Chicken Masala','Punjab Da Dhaba','220','25','🥘')">✏️</button><button class="btn bd bsm" onclick="delDish(this)">🗑️</button></div></td></tr>
+                <tr><td>🍽️ South Indian Meals Thali</td><td>South Spice House</td><td>₹220</td><td>20 min</td><td><span class="bdg bg2">Active</span></td><td><div class="arow"><button class="btn bo bsm" onclick="editDish(this,'South Indian Meals Thali','South Spice House','220','20','🍽️')">✏️</button><button class="btn bd bsm" onclick="delDish(this)">🗑️</button></div></td></tr>
+                <tr><td>🍢 Chicken Tikka Sizzler</td><td>Tandoor Express</td><td>₹260</td><td>20 min</td><td><span class="bdg bg2">Active</span></td><td><div class="arow"><button class="btn bo bsm" onclick="editDish(this,'Chicken Tikka Sizzler','Tandoor Express','260','20','🍢')">✏️</button><button class="btn bd bsm" onclick="delDish(this)">🗑️</button></div></td></tr>
+                <tr><td>🧀 Paneer Butter Masala</td><td>Shree Vegetarian</td><td>₹180</td><td>20 min</td><td><span class="bdg bg2">Active</span></td><td><div class="arow"><button class="btn bo bsm" onclick="editDish(this,'Paneer Butter Masala','Shree Vegetarian','180','20','🧀')">✏️</button><button class="btn bd bsm" onclick="delDish(this)">🗑️</button></div></td></tr>
+                <tr><td>🫓 Garlic Naan Basket (4 pcs)</td><td>Tandoor Express</td><td>₹80</td><td>15 min</td><td><span class="bdg bg2">Active</span></td><td><div class="arow"><button class="btn bo bsm" onclick="editDish(this,'Garlic Naan Basket','Tandoor Express','80','15','🫓')">✏️</button><button class="btn bd bsm" onclick="delDish(this)">🗑️</button></div></td></tr>
+                <tr><td>🍮 Gulab Jamun (6 pcs)</td><td>Mithai Corner</td><td>₹90</td><td>10 min</td><td><span class="bdg bg2">Active</span></td><td><div class="arow"><button class="btn bo bsm" onclick="editDish(this,'Gulab Jamun','Mithai Corner','90','10','🍮')">✏️</button><button class="btn bd bsm" onclick="delDish(this)">🗑️</button></div></td></tr>
+                <tr><td>🥤 Mango Lassi (Large)</td><td>Punjab Da Dhaba</td><td>₹80</td><td>10 min</td><td><span class="bdg bg2">Active</span></td><td><div class="arow"><button class="btn bo bsm" onclick="editDish(this,'Mango Lassi','Punjab Da Dhaba','80','10','🥤')">✏️</button><button class="btn bd bsm" onclick="delDish(this)">🗑️</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card" id="dishFormCard" style="display:none">
+          <div class="chd"><h3 id="dfTitle">Add New Dish</h3><button class="btn bo bsm" onclick="document.getElementById('dishFormCard').style.display='none'">✕</button></div>
+          <div class="cbd">
+            <div class="f2"><div class="fr"><label>Dish Name *</label><input type="text" id="dn" placeholder="e.g. Dal Makhani"></div><div class="fr"><label>Restaurant *</label><input type="text" id="dr" placeholder="e.g. Punjab Da Dhaba"></div></div>
+            <div class="f3"><div class="fr"><label>Price (₹) *</label><input type="number" id="dp" placeholder="150"></div><div class="fr"><label>Delivery (min)</label><input type="number" id="dt" placeholder="25"></div><div class="fr"><label>Emoji</label><input type="text" id="de" placeholder="🍛"></div></div>
+            <div class="fr"><label>Description</label><textarea id="dd" placeholder="Brief description..."></textarea></div>
+            <button class="btn bs" onclick="saveDish()">✓ Save Dish</button>
+            <button class="btn bo" style="margin-left:8px" onclick="document.getElementById('dishFormCard').style.display='none'">Cancel</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chd"><h3>Delivery Settings</h3></div>
+          <div class="cbd">
+            <div class="f2"><div class="fr"><label>Min Order (₹)</label><input type="number" value="199"></div><div class="fr"><label>Free Delivery Above (₹)</label><input type="number" value="499"></div></div>
+            <div class="f2"><div class="fr"><label>Avg Delivery Time</label><input type="text" value="30 minutes"></div><div class="fr"><label>Service City</label><input type="text" value="Your City, India"></div></div>
+            <button class="btn bp" onclick="showToast('Delivery settings saved!')">Save Settings</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EVENTS WEBSITE -->
+      <div class="pg" id="pg-events">
+        <div class="pghd">
+          <div class="pghd-l"><h2>🎉 Events <em>Website</em></h2><p>Edit services, packages and settings</p></div>
+          <button class="btn bback bsm" onclick="go('dashboard',null,'Dashboard')">← Back</button>
+        </div>
+        <div class="card">
+          <div class="chd"><h3>Event Services</h3><button class="btn bp bsm">+ Add</button></div>
+          <div class="cbd" style="padding:0">
+            <table class="tbl">
+              <thead><tr><th>Service</th><th>Status</th><th>Toggle</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td>🎂 Birthday Parties</td><td><span class="bdg bg2">Active</span></td><td><label class="tog"><input type="checkbox" checked onchange="showToast('Birthday toggle updated!')"><span class="togsl"></span></label></td><td><div class="arow"><button class="btn bo bsm">✏️</button><button class="btn bd bsm">🗑️</button></div></td></tr>
+                <tr><td>💍 Weddings &amp; Engagements</td><td><span class="bdg bg2">Active</span></td><td><label class="tog"><input type="checkbox" checked onchange="showToast('Wedding toggle updated!')"><span class="togsl"></span></label></td><td><div class="arow"><button class="btn bo bsm">✏️</button><button class="btn bd bsm">🗑️</button></div></td></tr>
+                <tr><td>🍼 Baby Showers</td><td><span class="bdg bg2">Active</span></td><td><label class="tog"><input type="checkbox" checked onchange="showToast('Baby shower toggle updated!')"><span class="togsl"></span></label></td><td><div class="arow"><button class="btn bo bsm">✏️</button><button class="btn bd bsm">🗑️</button></div></td></tr>
+                <tr><td>🏢 Corporate Events</td><td><span class="bdg bg2">Active</span></td><td><label class="tog"><input type="checkbox" checked onchange="showToast('Corporate toggle updated!')"><span class="togsl"></span></label></td><td><div class="arow"><button class="btn bo bsm">✏️</button><button class="btn bd bsm">🗑️</button></div></td></tr>
+                <tr><td>🎓 Graduations</td><td><span class="bdg by">Seasonal</span></td><td><label class="tog"><input type="checkbox" onchange="showToast('Graduation toggle updated!')"><span class="togsl"></span></label></td><td><div class="arow"><button class="btn bo bsm">✏️</button><button class="btn bd bsm">🗑️</button></div></td></tr>
+                <tr><td>🥂 Anniversaries</td><td><span class="bdg bg2">Active</span></td><td><label class="tog"><input type="checkbox" checked onchange="showToast('Anniversary toggle updated!')"><span class="togsl"></span></label></td><td><div class="arow"><button class="btn bo bsm">✏️</button><button class="btn bd bsm">🗑️</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chd"><h3>Package Pricing</h3></div>
+          <div class="cbd">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+              <div style="border:1px solid var(--border);padding:14px;border-radius:4px;"><div style="font-weight:600;color:var(--forest);margin-bottom:10px;">🌿 Starter</div><div class="fr"><label>Price</label><input type="text" value="Contact for Quote"></div><div class="fr"><label>Max Guests</label><input type="number" value="50"></div><button class="btn bo bsm" onclick="showToast('Starter saved!')">Save</button></div>
+              <div style="border:2px solid var(--gold);padding:14px;border-radius:4px;background:#FFFDF5;"><div style="font-weight:600;color:var(--forest);margin-bottom:10px;">⭐ Grand</div><div class="fr"><label>Price</label><input type="text" value="Contact for Quote"></div><div class="fr"><label>Max Guests</label><input type="number" value="200"></div><button class="btn bg bsm" onclick="showToast('Grand saved!')">Save</button></div>
+              <div style="border:1px solid var(--border);padding:14px;border-radius:4px;"><div style="font-weight:600;color:var(--forest);margin-bottom:10px;">👑 Royal</div><div class="fr"><label>Price</label><input type="text" value="Custom Quote"></div><div class="fr"><label>Max Guests</label><input type="text" value="Unlimited"></div><button class="btn bo bsm" onclick="showToast('Royal saved!')">Save</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="card"><div class="chd"><h3>Settings</h3></div><div class="cbd"><div class="f2"><div class="fr"><label>Min Booking Lead Time</label><input type="text" value="Minimum 7 days"></div><div class="fr"><label>Working Hours</label><input type="text" value="Mon–Sun, 9am–8pm"></div></div><div class="fr"><label>Hero Tagline</label><input type="text" value="Where Every Celebration Becomes Jyovirishthas"></div><button class="btn bp" onclick="showToast('Events settings saved!')">Save</button></div></div>
+      </div>
+
+      <!-- FASHION WEBSITE -->
+      <div class="pg" id="pg-fashion">
+        <div class="pghd">
+          <div class="pghd-l"><h2>👗 Fashion <em>Website</em></h2><p>Edit lookbook, garments and home visit settings</p></div>
+          <button class="btn bback bsm" onclick="go('dashboard',null,'Dashboard')">← Back</button>
+        </div>
+        <div class="card">
+          <div class="chd"><h3>Lookbook — 2026 Collection</h3><button class="btn bp bsm">+ Add Look</button></div>
+          <div class="cbd" style="padding:0">
+            <table class="tbl">
+              <thead><tr><th>Garment</th><th>Category</th><th>Price From</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td>👗 The Ivory Pleated Gown</td><td>Evening Wear</td><td>₹12,000</td><td><span class="bdg br2">New</span></td><td><div class="arow"><button class="btn bo bsm">✏️</button><button class="btn bd bsm">🗑️</button></div></td></tr>
+                <tr><td>🕴️ Midnight Velvet Suit</td><td>Tailoring</td><td>₹18,000</td><td><span class="bdg bg2">Active</span></td><td><div class="arow"><button class="btn bo bsm">✏️</button><button class="btn bd bsm">🗑️</button></div></td></tr>
+                <tr><td>👘 Crimson Bridal Lehenga</td><td>Bridal</td><td>₹35,000</td><td><span class="bdg by">Limited</span></td><td><div class="arow"><button class="btn bo bsm">✏️</button><button class="btn bd bsm">🗑️</button></div></td></tr>
+                <tr><td>🥻 Royal Blue Silk Saree</td><td>Occasion</td><td>₹14,000</td><td><span class="bdg bg2">Active</span></td><td><div class="arow"><button class="btn bo bsm">✏️</button><button class="btn bd bsm">🗑️</button></div></td></tr>
+                <tr><td>🌿 Emerald Anarkali Suit</td><td>Day Wear</td><td>₹8,500</td><td><span class="bdg bg2">Active</span></td><td><div class="arow"><button class="btn bo bsm">✏️</button><button class="btn bd bsm">🗑️</button></div></td></tr>
+                <tr><td>💼 Blush Power Blazer Co-ord</td><td>Occasion</td><td>₹10,500</td><td><span class="bdg bg2">Active</span></td><td><div class="arow"><button class="btn bo bsm">✏️</button><button class="btn bd bsm">🗑️</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card"><div class="chd"><h3>Home Visit Settings</h3></div><div class="cbd"><div class="f2"><div class="fr"><label>Free Visit Min Order (₹)</label><input type="number" value="5000"></div><div class="fr"><label>Visit Fee Below Min</label><input type="text" value="₹500 adjusted on order"></div></div><div class="f2"><div class="fr"><label>Available Days</label><input type="text" value="Monday to Sunday"></div><div class="fr"><label>Hours</label><input type="text" value="9:00 AM – 8:00 PM"></div></div><div class="fr"><label>Stitching / Delivery Time</label><input type="text" value="2 to 4 weeks after confirmation"></div><button class="btn bp" onclick="showToast('Home visit settings saved!')">Save</button></div></div>
+      </div>
+
+      <!-- CONTACT DETAILS -->
+      <div class="pg" id="pg-contact">
+        <div class="pghd">
+          <div class="pghd-l"><h2>📞 Contact <em>Details</em></h2><p>Updates across all 3 websites at once</p></div>
+          <button class="btn bback bsm" onclick="go('dashboard',null,'Dashboard')">← Back</button>
+        </div>
+        <div class="card"><div class="chd"><h3>Business Information</h3></div><div class="cbd"><div class="f2"><div class="fr"><label>Business Name</label><input type="text" value="Jyovirishthas"></div><div class="fr"><label>Owner Name</label><input type="text" placeholder="Your full name"></div></div><div class="f2"><div class="fr"><label>Primary Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div><div class="fr"><label>Booking Email</label><input type="email" value="vishnuvardhan.kr04@gmail.com"></div></div><div class="f2"><div class="fr"><label>Email Address</label><input type="email" placeholder="hello@jyovirishthas.com"></div><div class="fr"><label>Website Domain</label><input type="text" placeholder="www.jyovirishthas.com"></div></div><div class="fr"><label>Full Address</label><textarea placeholder="Your complete address..."></textarea></div><div class="f2"><div class="fr"><label>City</label><input type="text" placeholder="Your City"></div><div class="fr"><label>State / PIN</label><input type="text" placeholder="State, PIN"></div></div></div></div>
+        <div class="card"><div class="chd"><h3>Social Media</h3></div><div class="cbd"><div class="f2"><div class="fr"><label>Instagram</label><input type="url" placeholder="https://instagram.com/jyovirishthas"></div><div class="fr"><label>Facebook</label><input type="url" placeholder="https://facebook.com/jyovirishthas"></div></div><div class="f2"><div class="fr"><label>YouTube</label><input type="url" placeholder="https://youtube.com/@jyovirishthas"></div><div class="fr"><label>Pinterest</label><input type="url" placeholder="https://pinterest.com/jyovirishthas"></div></div><button class="btn bp" onclick="showToast('Contact details saved across all 3 websites!')">💾 Save All</button></div></div>
+      </div>
+
+      <!-- OFFERS -->
+      <div class="pg" id="pg-offers">
+        <div class="pghd">
+          <div class="pghd-l"><h2>🏷️ Offers &amp; <em>Banners</em></h2><p>Manage announcement banners on all websites</p></div>
+          <button class="btn bback bsm" onclick="go('dashboard',null,'Dashboard')">← Back</button>
+        </div>
+        <div class="card"><div class="chd"><h3>Food Website Banner</h3><label class="tog"><input type="checkbox" checked onchange="showToast('Food banner '+(this.checked?'ON':'OFF')+'!')"><span class="togsl"></span></label></div><div class="cbd"><div class="fr"><label>Banner Text</label><input type="text" value="Free delivery on orders above ₹499 — Use code JYOVI20 for 20% off your first order"></div><div class="f2"><div class="fr"><label>Promo Code</label><input type="text" value="JYOVI20"></div><div class="fr"><label>Discount %</label><input type="number" value="20"></div></div><button class="btn bp" onclick="showToast('Food banner saved!')">Save</button></div></div>
+        <div class="card"><div class="chd"><h3>Events Website Banner</h3><label class="tog"><input type="checkbox" checked onchange="showToast('Events banner '+(this.checked?'ON':'OFF')+'!')"><span class="togsl"></span></label></div><div class="cbd"><div class="fr"><label>Banner Text</label><input type="text" value="Book Your Event Now — Special Packages Available — Call Us Today"></div><button class="btn bp" onclick="showToast('Events banner saved!')">Save</button></div></div>
+        <div class="card"><div class="chd"><h3>Fashion Website Banner</h3><label class="tog"><input type="checkbox" checked onchange="showToast('Fashion banner '+(this.checked?'ON':'OFF')+'!')"><span class="togsl"></span></label></div><div class="cbd"><div class="fr"><label>Banner Text</label><input type="text" value="SS 2026 Collection Now Live — Book Your Free Home Measurement Visit — Exclusive Bespoke Designs"></div><div class="f2"><div class="fr"><label>Highlighted Phrase</label><input type="text" value="Book Your Free Home Measurement Visit"></div><div class="fr"><label>Season</label><input type="text" value="SS 2026"></div></div><button class="btn bp" onclick="showToast('Fashion banner saved!')">Save</button></div></div>
+      </div>
+
+      <!-- HOW TO UPLOAD / GO ONLINE -->
+      <div class="pg" id="pg-upload">
+        <div class="pghd">
+          <div class="pghd-l"><h2>🌐 How to Go <em>Online</em></h2><p>Step-by-step guide to put all 3 websites on the internet</p></div>
+          <button class="btn bback bsm" onclick="go('dashboard',null,'Dashboard')">← Back</button>
+        </div>
+
+        <!-- YOUR FILES -->
+        <div class="card">
+          <div class="chd"><h3>📁 Your 4 Website Files</h3></div>
+          <div class="cbd">
+            <p style="font-size:0.82rem;color:var(--muted);margin-bottom:14px">You need to upload all 4 of these HTML files. They are in your Downloads folder.</p>
+            <div class="files-list">
+              <div class="file-chip">📄 jyovirishthas-food.html</div>
+              <div class="file-chip">📄 jyovirishthas-events.html</div>
+              <div class="file-chip">📄 jyovirishthas-fashion.html</div>
+              <div class="file-chip">📄 jyovirishthas-admin.html</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- METHOD 1: NETLIFY -->
+        <div class="card" style="border-top:3px solid var(--green)">
+          <div class="chd"><h3>✅ Method 1 — Netlify Drop (Free, Easiest — Recommended)</h3><span class="bdg bg2">Free Forever</span></div>
+          <div class="cbd">
+            <div class="upload-steps">
+              <div class="upload-step">
+                <div class="step-num">1</div>
+                <div class="step-info"><h4>Open Netlify Drop</h4><p>On your phone or computer, open browser and go to: <a href="https://netlify.com/drop" target="_blank">netlify.com/drop</a></p></div>
+              </div>
+              <div class="upload-step">
+                <div class="step-num">2</div>
+                <div class="step-info"><h4>Create a Folder</h4><p>On your computer, create a new folder. Name it <code>jyovirishthas</code>. Put all 4 HTML files inside that one folder.</p></div>
+              </div>
+              <div class="upload-step">
+                <div class="step-num">3</div>
+                <div class="step-info"><h4>Drag the Folder</h4><p>Drag and drop the entire <code>jyovirishthas</code> folder onto the Netlify Drop page. Wait 10–20 seconds.</p></div>
+              </div>
+              <div class="upload-step">
+                <div class="step-num">4</div>
+                <div class="step-info"><h4>Get Your Live Links</h4><p>Netlify gives you a free link like: <code>happy-name-123.netlify.app</code><br>Your websites are now live on the internet!</p></div>
+              </div>
+              <div class="upload-step">
+                <div class="step-num">5</div>
+                <div class="step-info"><h4>Access Each Website</h4><p>
+                  Food: <code>yoursite.netlify.app/jyovirishthas-food.html</code><br>
+                  Events: <code>yoursite.netlify.app/jyovirishthas-events.html</code><br>
+                  Fashion: <code>yoursite.netlify.app/jyovirishthas-fashion.html</code><br>
+                  Admin: <code>yoursite.netlify.app/jyovirishthas-admin.html</code>
+                </p></div>
+              </div>
+              <div class="upload-step">
+                <div class="step-num">6</div>
+                <div class="step-info"><h4>Optional — Get a Custom Domain</h4><p>Sign up free at Netlify → Go to Domain Settings → Add custom domain like <code>jyovirishthas.com</code> (costs ₹800–₹1500/year from GoDaddy or Namecheap)</p></div>
+              </div>
+            </div>
+            <div class="tip-box">
+              💡 <b>Tip:</b> Create a free Netlify account before uploading so you can update your websites later anytime without losing your link.
+            </div>
+          </div>
+        </div>
+
+        <!-- METHOD 2: HOSTINGER -->
+        <div class="card" style="border-top:3px solid var(--gold)">
+          <div class="chd"><h3>⭐ Method 2 — Hostinger (Paid, Professional)</h3><span class="bdg by">₹99–₹299/month</span></div>
+          <div class="cbd">
+            <div class="upload-steps">
+              <div class="upload-step">
+                <div class="step-num">1</div>
+                <div class="step-info"><h4>Sign Up at Hostinger</h4><p>Go to <a href="https://hostinger.in" target="_blank">hostinger.in</a> → Buy a Web Hosting plan (starts at ₹99/month) → Choose a domain name like <code>jyovirishthas.com</code></p></div>
+              </div>
+              <div class="upload-step">
+                <div class="step-num">2</div>
+                <div class="step-info"><h4>Open File Manager</h4><p>Login to Hostinger → Go to hPanel → Click <code>File Manager</code> → Open the <code>public_html</code> folder</p></div>
+              </div>
+              <div class="upload-step">
+                <div class="step-num">3</div>
+                <div class="step-info"><h4>Upload All 4 Files</h4><p>Click Upload → Select all 4 HTML files → Upload them into <code>public_html</code> folder</p></div>
+              </div>
+              <div class="upload-step">
+                <div class="step-num">4</div>
+                <div class="step-info"><h4>Your Sites Are Live!</h4><p>
+                  Food: <code>jyovirishthas.com/jyovirishthas-food.html</code><br>
+                  Events: <code>jyovirishthas.com/jyovirishthas-events.html</code><br>
+                  Fashion: <code>jyovirishthas.com/jyovirishthas-fashion.html</code>
+                </p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MANAGE 3 WEBSITES -->
+        <div class="card" style="border-top:3px solid var(--blue)">
+          <div class="chd"><h3>🔧 How to Manage All 3 Websites</h3></div>
+          <div class="cbd">
+            <div class="upload-steps">
+              <div class="upload-step">
+                <div class="step-num">✏️</div>
+                <div class="step-info"><h4>To Edit Content (Prices, Menu, Packages)</h4><p>Use this Admin Panel → Go to Food / Events / Fashion sections → Edit and save → Then re-download and re-upload the file to Netlify</p></div>
+              </div>
+              <div class="upload-step">
+                <div class="step-num">📬</div>
+                <div class="step-info"><h4>To See Customer Enquiries</h4><p>Open Admin Panel → Go to Enquiries section → Read, reply and manage all messages. Currently shows sample messages — connect a form backend like Formspree to receive real messages from your websites.</p></div>
+              </div>
+              <div class="upload-step">
+                <div class="step-num">🔄</div>
+                <div class="step-info"><h4>To Update Websites After Going Live</h4><p>Make changes in Admin Panel or edit the HTML files → Go to Netlify → Drag and drop the updated folder again → Your site updates instantly</p></div>
+              </div>
+              <div class="upload-step">
+                <div class="step-num">📱</div>
+                <div class="step-info"><h4>To Get Real Customer Messages</h4><p>Sign up free at <a href="https://formspree.io" target="_blank">formspree.io</a> → Create a form → Replace the form action in your HTML contact forms → Real messages will arrive in your email inbox</p></div>
+              </div>
+            </div>
+            <div class="tip-box">
+              💡 <b>Easiest path right now:</b><br>
+              1. Go to <b>netlify.com/drop</b><br>
+              2. Drag all 4 files → Get live link in 30 seconds<br>
+              3. Share food link with customers, keep admin link private<br>
+              4. When you want to change something — edit here, re-upload to Netlify
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="pg" id="pg-settings">
+        <div class="pghd">
+          <div class="pghd-l"><h2>⚙️ Admin <em>Settings</em></h2><p>Account and preferences</p></div>
+          <button class="btn bback bsm" onclick="go('dashboard',null,'Dashboard')">← Back</button>
+        </div>
+        <div class="card"><div class="chd"><h3>🔐 Change Password</h3></div><div class="cbd"><div class="fr"><label>Current Password</label><input type="password" id="cp" placeholder="Current password"></div><div class="f2"><div class="fr"><label>New Password</label><input type="password" id="np" placeholder="Min 6 chars" oninput="pstr(this)"><div class="pwdbar" id="pbar"></div></div><div class="fr"><label>Confirm New Password</label><input type="password" id="cnp" placeholder="Repeat new password"></div></div><button class="btn bp" onclick="chpwd()">🔐 Update Password</button></div></div>
+        <div class="card" style="border-color:#FFCDD2"><div class="chd" style="background:#FFF8F8"><h3 style="color:var(--red)">⚠️ Danger Zone</h3></div><div class="cbd"><p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">Cannot be undone.</p><button class="btn bd" onclick="if(confirm('Clear all data?'))showToast('All data cleared.')">🗑️ Clear All Data</button></div></div>
+      </div>
+
+    </div><!-- /main -->
+  </div><!-- /appbody -->
+</div><!-- /app -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+let CREDS={u:'admin',p:'reddYVishnu@004'};
+let loggedIn=false;
+let curReplyId=null;
+
+// LOGIN
+function doLogin(){
+  const u=document.getElementById('lu').value.trim();
+  const p=document.getElementById('lp').value;
+  const err=document.getElementById('lerr');
+  if(u===CREDS.u&&p===CREDS.p){
+    loggedIn=true;
+    document.getElementById('loginPage').style.display='none';
+    const app=document.getElementById('app');
+    app.classList.add('show');
+    document.getElementById('uname').textContent=u;
+    err.style.display='none';
+  } else {
+    err.style.display='block';
+    document.getElementById('lp').value='';
+    setTimeout(()=>err.style.display='none',3500);
+  }
+}
+
+// LOGOUT — always asks confirmation
+function doLogout(){
+  if(confirm('Are you sure you want to logout?')){
+    loggedIn=false;
+    document.getElementById('app').classList.remove('show');
+    document.getElementById('loginPage').style.display='flex';
+    document.getElementById('lu').value='';
+    document.getElementById('lp').value='';
+  }
+  // Cancel = nothing happens, stays on dashboard
+}
+
+// NAVIGATION — never logs out
+function go(id,el,label){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  const pg=document.getElementById('pg-'+id);
+  if(pg)pg.classList.add('on');
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  if(el)el.classList.add('active');
+  else{
+    document.querySelectorAll('.ni').forEach(n=>{
+      const lbl=n.querySelector('.ni-lbl');
+      if(lbl&&lbl.textContent.toLowerCase().includes(id.substring(0,5)))n.classList.add('active');
+    });
+  }
+  document.getElementById('bread').textContent=label||id;
+  closeSB();
+  document.getElementById('mainArea').scrollTop=0;
+}
+
+// SIDEBAR MOBILE
+function toggleSB(){document.getElementById('sb').classList.toggle('open');document.getElementById('sbo').classList.toggle('show');}
+function closeSB(){document.getElementById('sb').classList.remove('open');document.getElementById('sbo').classList.remove('show');}
+
+// TOAST
+let tt;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent='✓ '+msg;
+  t.classList.add('show');
+  clearTimeout(tt);
+  tt=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ENQUIRIES — FULL SYSTEM
+function filterEnq(type){
+  document.querySelectorAll('#enqContainer .eqcard').forEach(c=>{
+    const s=c.dataset.status;
+    if(type==='all')c.style.display='';
+    else if(type==='new')c.style.display=(s==='new'?'':'none');
+    else if(type==='read')c.style.display=(s==='read'?'':'none');
+    else if(type==='replied')c.style.display=(s==='replied'?'':'none');
+  });
+  // Update filter button styles
+  document.querySelectorAll('[id^="ftab-"]').forEach(b=>b.classList.replace('bp','bo'));
+  const active=document.getElementById('ftab-'+type);
+  if(active)active.classList.replace('bo','bp');
+}
+
+function markRead(id){
+  const card=document.querySelector('.eqcard[data-id="'+id+'"]');
+  if(!card)return;
+  card.dataset.status='read';
+  card.classList.add('read');
+  // Update badge on name
+  const bdg=card.querySelector('.eqname .bdg');
+  if(bdg){bdg.textContent='Read';bdg.className='bdg bg2';}
+  document.getElementById('st-'+id).textContent='✓ Marked as read';
+  refreshEnqBadge();
+  showToast('Message marked as read!');
+}
+
+function markAllRead(){
+  document.querySelectorAll('#enqContainer .eqcard').forEach(c=>{
+    const id=c.dataset.id;
+    c.dataset.status='read';
+    c.classList.add('read');
+    const bdg=c.querySelector('.eqname .bdg');
+    if(bdg){bdg.textContent='Read';bdg.className='bdg bg2';}
+    const st=document.getElementById('st-'+id);
+    if(st)st.textContent='✓ Read';
+  });
+  refreshEnqBadge();
+  showToast('All messages marked as read!');
+}
+
+function toggleDetails(id){
+  const det=document.getElementById('det-'+id);
+  if(!det)return;
+  det.style.display=det.style.display==='none'?'block':'none';
+}
+
+function deleteEnq(id){
+  if(confirm('Delete this message permanently?')){
+    const card=document.querySelector('.eqcard[data-id="'+id+'"]');
+    if(card)card.remove();
+    refreshEnqBadge();
+    showToast('Message deleted.');
+  }
+}
+
+function refreshEnqBadge(){
+  const newCount=document.querySelectorAll('#enqContainer .eqcard[data-status="new"]').length;
+  document.getElementById('nbadge').textContent=newCount;
+  document.getElementById('enqcount').textContent=document.querySelectorAll('#enqContainer .eqcard').length;
+}
+
+// REPLY MODAL
+function openReply(id,name,email){
+  curReplyId=id;
+  document.getElementById('replyTo').textContent=name;
+  document.getElementById('replyEmail').textContent=email;
+  document.getElementById('replyText').value='Dear '+name+',\n\nThank you for contacting Jyovirishthas. We would be happy to assist you.\n\nPlease call us at +91 XXXXX XXXXX or email us at vishnuvardhan.kr04@gmail.com to discuss your requirements further.\n\nWarm regards,\nJyovirishthas Team';
+  document.getElementById('replyModal').classList.add('open');
+}
+
+function closeReply(){
+  document.getElementById('replyModal').classList.remove('open');
+  curReplyId=null;
+}
+
+function sendReply(){
+  const msg=document.getElementById('replyText').value.trim();
+  if(!msg){showToast('Please type a reply message first!');return;}
+  // Mark as replied
+  if(curReplyId){
+    const card=document.querySelector('.eqcard[data-id="'+curReplyId+'"]');
+    if(card){
+      card.dataset.status='replied';
+      card.classList.remove('read');
+      const bdg=card.querySelector('.eqname .bdg');
+      if(bdg){bdg.textContent='Replied';bdg.className='bdg bb';}
+      const st=document.getElementById('st-'+curReplyId);
+      if(st)st.textContent='📧 Reply sent';
+    }
+  }
+  closeReply();
+  refreshEnqBadge();
+  showToast('Reply sent successfully! (Connect Formspree to send real emails)');
+}
+
+// FOOD MENU
+function showDishForm(){
+  const f=document.getElementById('dishFormCard');
+  f.style.display='block';
+  document.getElementById('dfTitle').textContent='Add New Dish';
+  ['dn','dr','dp','dt','de','dd'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('dn').focus();
+  f.scrollIntoView({behavior:'smooth'});
+}
+function editDish(btn,name,rest,price,time,emoji){
+  const f=document.getElementById('dishFormCard');
+  f.style.display='block';
+  document.getElementById('dfTitle').textContent='Edit Dish';
+  document.getElementById('dn').value=name;
+  document.getElementById('dr').value=rest;
+  document.getElementById('dp').value=price;
+  document.getElementById('dt').value=time;
+  document.getElementById('de').value=emoji||'';
+  document.getElementById('dd').value='';
+  f.scrollIntoView({behavior:'smooth'});
+}
+function saveDish(){
+  const name=document.getElementById('dn').value.trim();
+  const rest=document.getElementById('dr').value.trim();
+  const price=document.getElementById('dp').value.trim();
+  const time=document.getElementById('dt').value.trim();
+  const emoji=document.getElementById('de').value.trim()||'🍽️';
+  if(!name||!rest||!price){showToast('Fill Dish Name, Restaurant and Price!');return;}
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${emoji} ${name}</td><td>${rest}</td><td>₹${price}</td><td>${time||'—'} min</td><td><span class="bdg bg2">Active</span></td><td><div class="arow"><button class="btn bo bsm" onclick="editDish(this,'${name}','${rest}','${price}','${time}','${emoji}')">✏️</button><button class="btn bd bsm" onclick="delDish(this)">🗑️</button></div></td>`;
+  document.getElementById('menuBody').appendChild(tr);
+  document.getElementById('dishFormCard').style.display='none';
+  showToast('"'+name+'" added to menu!');
+}
+function delDish(btn){
+  if(confirm('Delete this dish?')){btn.closest('tr').remove();showToast('Dish removed.');}
+}
+
+// PASSWORD
+function pstr(i){
+  const b=document.getElementById('pbar');
+  const l=i.value.length;
+  if(!l){b.style.width='0';return;}
+  if(l<5){b.style.width='30%';b.style.background='#EF5350';}
+  else if(l<8){b.style.width='65%';b.style.background='#FFA726';}
+  else{b.style.width='100%';b.style.background='#4CAF50';}
+}
+function chpwd(){
+  const c=document.getElementById('cp').value;
+  const n=document.getElementById('np').value;
+  const cn=document.getElementById('cnp').value;
+  if(c!==CREDS.p){showToast('❌ Current password wrong!');return;}
+  if(n.length<6){showToast('❌ Min 6 characters needed!');return;}
+  if(n!==cn){showToast('❌ Passwords do not match!');return;}
+  CREDS.p=n;
+  ['cp','np','cnp'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('pbar').style.width='0';
+  showToast('Password changed successfully!');
+}
+
+// ENTER TO LOGIN
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!loggedIn)doLogin();});
+
+// PREVENT ACCIDENTAL CLOSE
+window.addEventListener('beforeunload',e=>{if(loggedIn){e.preventDefault();e.returnValue='';}});
+
+// Close reply modal on background click
+document.getElementById('replyModal').addEventListener('click',function(e){if(e.target===this)closeReply();});
+</script>
+</body>
+</html>

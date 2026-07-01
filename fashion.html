@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jyovirishthas Couture — Bespoke Fashion Boutique</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:#FDFAF6;color:#0E0C0A;font-family:'Jost',sans-serif;font-weight:300;font-size:16px;line-height:1.5;}
+
+/* TOPBAR */
+.topbar{background:#0E0C0A;color:#F5F0EB;text-align:center;padding:11px 16px;font-size:13px;letter-spacing:2px;text-transform:uppercase;}
+.topbar span{color:#E8B4B8;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:#FDFAF6;border-bottom:1px solid #E8E0D5;padding:0 48px;height:68px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;text-decoration:none;color:#0E0C0A;}
+.logo span{color:#BFA06E;}
+nav ul{list-style:none;display:flex;gap:32px;}
+nav ul a{color:#5A5550;text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:color 0.3s;border-bottom:1px solid transparent;padding-bottom:2px;}
+nav ul a:hover{color:#0E0C0A;border-bottom-color:#0E0C0A;}
+.nav-r{display:flex;gap:12px;align-items:center;}
+.nav-wa{display:flex;align-items:center;gap:6px;background:#0E0C0A;color:#F5F0EB;padding:9px 16px;font-size:12px;font-weight:600;text-decoration:none;letter-spacing:1.5px;text-transform:uppercase;}
+.nav-wa:hover{background:#2A2520;}
+.nav-bk{background:#0E0C0A;color:#FDFAF6;padding:9px 20px;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:background 0.3s;}
+.nav-bk:hover{background:#2A2520;}
+
+/* HERO */
+.hero-wrap{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 105px);}
+.hero-left{background:#0E0C0A;display:flex;flex-direction:column;justify-content:flex-end;padding:64px 52px;position:relative;overflow:hidden;}
+.hero-watermark{position:absolute;font-family:'Cormorant Garamond',serif;font-size:20vw;font-weight:700;color:rgba(245,240,235,0.025);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;line-height:1;user-select:none;}
+.hero-season{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#B5A49A;margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.hero-season::before{content:'';width:28px;height:1px;background:#BFA06E;display:inline-block;}
+.hero-left h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,4.5vw,5.2rem);font-weight:300;line-height:1.05;color:#F5F0EB;margin-bottom:26px;}
+.hero-left h1 em{font-style:italic;color:#E8B4B8;}
+.hero-left h1 strong{font-weight:600;color:#BFA06E;display:block;font-size:0.52em;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;}
+.hero-desc{font-size:15px;line-height:1.82;color:rgba(245,240,235,0.46);max-width:380px;margin-bottom:40px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-gold{background:#BFA06E;color:#0E0C0A;padding:13px 30px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;display:inline-block;transition:all 0.3s;font-family:'Jost',sans-serif;}
+.btn-gold:hover{background:#D4B580;}
+.btn-ghost{background:transparent;color:#F5F0EB;padding:13px 28px;border:1px solid rgba(245,240,235,0.28);font-size:12px;font-weight:400;letter-spacing:2px;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:all 0.3s;}
+.btn-ghost:hover{border-color:#F5F0EB;}
+.btn-ink{background:#0E0C0A;color:#F5F0EB;padding:13px 28px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;display:inline-block;transition:all 0.3s;}
+.btn-ink:hover{background:#2A2520;}
+.btn-line{background:transparent;color:#0E0C0A;padding:13px 28px;border:1px solid #E8E0D5;font-size:12px;font-weight:400;letter-spacing:2px;text-transform:uppercase;text-decoration:none;display:inline-block;transition:all 0.3s;}
+.btn-line:hover{background:#0E0C0A;color:#F5F0EB;}
+.btn-wa{background:#0E0C0A;color:#F5F0EB;padding:13px 24px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:all 0.3s;}
+.btn-wa:hover{background:#2A2520;}
+
+.hero-right{display:grid;grid-template-rows:3fr 2fr;gap:3px;background:#E8E0D5;overflow:hidden;}
+.hero-panel{overflow:hidden;position:relative;background:#E8E0D5;}
+.hero-panel svg{width:100%;height:100%;display:block;transition:transform 0.7s;}
+.hero-panel:hover svg{transform:scale(1.04);}
+.panel-tag{position:absolute;bottom:16px;left:18px;background:rgba(245,240,235,0.92);padding:9px 14px;backdrop-filter:blur(8px);}
+.panel-tag-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#B5A49A;}
+.panel-tag-name{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:#0E0C0A;}
+
+/* MARQUEE */
+.marquee{background:#0E0C0A;padding:12px 0;overflow:hidden;white-space:nowrap;}
+.marquee-track{display:inline-block;animation:mq 22s linear infinite;font-family:'Cormorant Garamond',serif;font-size:14px;color:#B5A49A;letter-spacing:3px;text-transform:uppercase;}
+.marquee-track span{color:#BFA06E;margin:0 14px;}
+@keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* SECTION */
+.section{padding:80px 48px;background:#FDFAF6;}
+.section.dark-bg{background:#0E0C0A;}
+.section.stone-bg{background:#EDE5DA;}
+.section.bone-bg{background:#F5F0EB;}
+.sec-tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#BFA06E;display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.sec-tag::before{content:'';width:20px;height:1px;background:#BFA06E;display:inline-block;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;line-height:1.15;margin-bottom:12px;color:#0E0C0A;}
+.sec-title em{font-style:italic;}
+.sec-title.light{color:#F5F0EB;}
+.sec-sub{font-size:14px;color:#888;max-width:480px;line-height:1.75;margin-bottom:44px;}
+.centered{text-align:center;}
+.centered .sec-tag{justify-content:center;}
+
+/* LOOKBOOK */
+.lb-tabs{display:flex;border-bottom:1px solid #E8E0D5;overflow-x:auto;scrollbar-width:none;margin-bottom:40px;}
+.lb-tabs::-webkit-scrollbar{display:none;}
+.lb-tab{flex-shrink:0;padding:12px 22px;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;background:none;border:none;color:#B5A49A;font-family:'Jost',sans-serif;position:relative;transition:color 0.3s;white-space:nowrap;}
+.lb-tab::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:#0E0C0A;transform:scaleX(0);transition:transform 0.3s;}
+.lb-tab.active,.lb-tab:hover{color:#0E0C0A;}
+.lb-tab.active::after{transform:scaleX(1);}
+.lb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.lb-item{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:3/4;background:#E8E0D5;}
+.lb-item svg{width:100%;height:100%;display:block;transition:transform 0.6s;}
+.lb-item:hover svg{transform:scale(1.05);}
+.lb-item:hover .lb-overlay{opacity:1;}
+.lb-overlay{position:absolute;inset:0;background:rgba(14,12,10,0.65);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;opacity:0;transition:opacity 0.4s;}
+.lb-cat{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#E8B4B8;margin-bottom:5px;}
+.lb-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#F5F0EB;font-weight:400;margin-bottom:4px;}
+.lb-price{font-size:13px;color:#BFA06E;font-weight:500;}
+.lb-badge{position:absolute;top:13px;left:13px;background:#E8B4B8;color:#0E0C0A;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;}
+.lb-book{position:absolute;bottom:20px;right:20px;background:#BFA06E;color:#0E0C0A;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:8px 14px;border:none;cursor:pointer;font-family:'Jost',sans-serif;font-weight:600;opacity:0;transition:all 0.4s;}
+.lb-item:hover .lb-book{opacity:1;}
+
+/* HOME VISIT */
+.hv-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.hv-tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#BFA06E;margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.hv-tag::before{content:'';width:24px;height:1px;background:#BFA06E;display:inline-block;}
+.hv-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,3.5vw,3.6rem);font-weight:300;color:#F5F0EB;line-height:1.12;margin-bottom:22px;}
+.hv-title em{font-style:italic;color:#E8B4B8;}
+.hv-desc{font-size:14px;color:rgba(245,240,235,0.46);line-height:1.82;margin-bottom:32px;}
+.hv-steps{margin-bottom:36px;}
+.hv-step{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid rgba(245,240,235,0.07);}
+.hv-step:last-child{border-bottom:none;}
+.hv-step-num{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;color:rgba(245,240,235,0.07);flex-shrink:0;width:34px;line-height:1;}
+.hv-step h4{font-size:14px;font-weight:500;color:#F5F0EB;margin-bottom:4px;}
+.hv-step p{font-size:13px;color:rgba(245,240,235,0.36);line-height:1.6;}
+.hv-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.hv-cards{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.hv-card{background:rgba(245,240,235,0.04);border:1px solid rgba(245,240,235,0.07);padding:24px 20px;transition:all 0.3s;}
+.hv-card:hover{background:rgba(245,240,235,0.07);transform:translateY(-2px);}
+.hv-card.wide{grid-column:span 2;}
+.hv-card-icon{font-size:1.7rem;margin-bottom:11px;display:block;}
+.hv-card h4{font-family:'Cormorant Garamond',serif;font-size:1rem;color:#F5F0EB;margin-bottom:6px;}
+.hv-card p{font-size:13px;color:rgba(245,240,235,0.36);line-height:1.6;}
+
+/* SWATCHES */
+.sw-grid{display:flex;gap:13px;flex-wrap:wrap;margin-top:40px;}
+.swatch{width:90px;cursor:pointer;transition:transform 0.3s;}
+.swatch:hover{transform:scale(1.06);}
+.swatch-color{height:110px;border-radius:3px;margin-bottom:6px;transition:box-shadow 0.3s;}
+.swatch:hover .swatch-color{box-shadow:0 8px 22px rgba(0,0,0,0.13);}
+.swatch-name{font-size:10px;letter-spacing:1.5px;text-align:center;text-transform:uppercase;color:#B5A49A;}
+
+/* BOOKING */
+.bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;max-width:860px;margin:0 auto;align-items:start;}
+.bk-title{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;line-height:1.1;margin-bottom:16px;color:#0E0C0A;}
+.bk-title em{font-style:italic;}
+.bk-desc{font-size:14px;color:#888;line-height:1.72;margin-bottom:22px;}
+.bk-perks{list-style:none;margin-bottom:24px;}
+.bk-perks li{padding:8px 0;border-bottom:1px solid rgba(181,164,154,0.25);font-size:13px;color:#5A5550;display:flex;align-items:center;gap:8px;}
+.bk-perks li::before{content:'—';color:#BFA06E;}
+.bk-contact{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+.bk-form{background:white;padding:32px;box-shadow:0 8px 32px rgba(14,12,10,0.08);border:1px solid #E8E0D5;}
+.bk-form-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:#0E0C0A;margin-bottom:4px;}
+.bk-form-sub{font-size:13px;color:#B5A49A;margin-bottom:22px;}
+.fr{margin-bottom:14px;}
+.fr label{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#B5A49A;margin-bottom:5px;font-weight:500;}
+.fr input,.fr select,.fr textarea{width:100%;padding:10px 13px;background:#FDFAF6;border:1.5px solid #E8E0D5;font-family:'Jost',sans-serif;font-size:14px;color:#0E0C0A;outline:none;transition:border 0.3s;}
+.fr input:focus,.fr select:focus,.fr textarea:focus{border-color:#0E0C0A;}
+.fr textarea{resize:vertical;min-height:85px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.sub-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;}
+.wa-sub{background:#0E0C0A;color:#F5F0EB;border:none;padding:13px;font-family:'Jost',sans-serif;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;letter-spacing:1.5px;text-transform:uppercase;transition:all 0.2s;}
+.wa-sub:hover{background:#2A2520;}
+.call-sub{background:#0E0C0A;color:#BFA06E;border:none;padding:13px;font-family:'Jost',sans-serif;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;transition:all 0.2s;}
+.call-sub:hover{background:#2A2520;}
+
+/* TESTIMONIALS */
+.te-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;}
+.te-card{padding:30px;background:white;}
+.te-stars{color:#BFA06E;font-size:11px;margin-bottom:12px;}
+.te-text{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;line-height:1.72;color:#5A5550;margin-bottom:20px;}
+.te-name{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#B5A49A;}
+.te-occasion{font-size:11px;color:#E8B4B8;margin-top:3px;}
+
+/* FOOTER */
+footer{background:#0E0C0A;padding:52px 48px 28px;}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;margin-bottom:48px;}
+.ft-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#BFA06E;letter-spacing:3px;text-transform:uppercase;display:block;margin-bottom:13px;font-weight:600;}
+.ft-logo em{color:#F5F0EB;font-size:0.78em;font-style:italic;}
+.ft-desc{font-size:13px;color:rgba(245,240,235,0.3);line-height:1.8;margin-bottom:18px;}
+.ft-contact{font-size:13px;color:rgba(245,240,235,0.42);margin-bottom:6px;display:flex;align-items:center;gap:7px;}
+.ft-contact a{color:inherit;text-decoration:none;}
+.ft-wa{display:inline-flex;align-items:center;gap:6px;background:#0E0C0A;color:#F5F0EB;padding:9px 16px;font-size:12px;font-weight:600;text-decoration:none;margin-top:14px;}
+.ft-wa:hover{background:#2A2520;}
+.ft-col h4{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#BFA06E;margin-bottom:16px;}
+.ft-col ul{list-style:none;}
+.ft-col ul li{margin-bottom:9px;}
+.ft-col ul a{color:rgba(245,240,235,0.36);text-decoration:none;font-size:13px;transition:color 0.3s;}
+.ft-col ul a:hover{color:#F5F0EB;}
+.ft-bottom{border-top:1px solid rgba(245,240,235,0.06);padding-top:22px;display:flex;justify-content:space-between;font-size:11px;color:rgba(245,240,235,0.18);flex-wrap:wrap;gap:8px;}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:500;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-bg.open{display:flex;}
+.modal{background:white;width:100%;max-width:460px;box-shadow:0 20px 60px rgba(0,0,0,0.25);}
+.modal-hd{background:#0E0C0A;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;}
+.modal-hd h3{font-family:'Cormorant Garamond',serif;color:#BFA06E;font-size:1rem;}
+.modal-x{background:none;border:none;color:rgba(245,240,235,0.5);font-size:1.3rem;cursor:pointer;line-height:1;}
+.modal-x:hover{color:#BFA06E;}
+.modal-bd{padding:22px;}
+.modal-info{font-size:13px;color:#666;margin-bottom:16px;padding:9px 13px;background:#F5F5F5;line-height:1.6;}
+.modal-info strong{color:#0E0C0A;}
+.modal-btns{display:flex;gap:10px;margin-top:14px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(60px);background:#0E0C0A;color:#BFA06E;padding:12px 22px;font-size:14px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,0.2);z-index:600;border-left:3px solid #BFA06E;opacity:0;transition:all 0.3s;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:24px;right:24px;background:#0E0C0A;color:#F5F0EB;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;text-decoration:none;box-shadow:0 6px 22px rgba(14,12,10,0.4);transition:all 0.3s;z-index:250;}
+.wa-float:hover{transform:scale(1.1);}
+
+@media(max-width:900px){
+  nav{padding:0 16px;}
+  nav ul{display:none;}
+  .hero-wrap{grid-template-columns:1fr;}
+  .hero-left{padding:56px 16px;}
+  .hero-right{height:55vw;}
+  .section{padding:52px 16px;}
+  .lb-grid{grid-template-columns:1fr 1fr;}
+  .hv-grid{grid-template-columns:1fr;}
+  .hv-cards{grid-template-columns:1fr;}
+  .hv-card.wide{grid-column:span 1;}
+  .bk-grid{grid-template-columns:1fr;}
+  .te-grid{grid-template-columns:1fr;}
+  footer{padding:40px 16px 22px;}
+  .ft-grid{grid-template-columns:1fr;gap:28px;}
+  .ft-bottom{flex-direction:column;gap:6px;}
+  .grid2,.sub-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">SS 2026 Collection Now Live — <span>Book Your Free Home Measurement Visit</span> — Exclusive Bespoke Designs</div>
+
+<nav>
+  <a class="logo" href="index.html">Jyovirishthas <span>Couture</span></a>
+  <ul>
+    <li><a href="#lookbook">Lookbook</a></li>
+    <li><a href="#visit">Home Visit</a></li>
+    <li><a href="#booking">Book Fitting</a></li>
+    <li><a href="#swatches">Fabrics</a></li>
+  </ul>
+  <div class="nav-r">
+    <a class="nav-wa" href="mailto:vishnuvardhan.kr04@gmail.com?subject=Bespoke%20Fashion%20Enquiry&body=Hi%2C%20I%20am%20interested%20in%20bespoke%20fashion%20from%20Jyovirishthas%20Couture" target="_blank">📧 Email Us</a>
+    <a class="nav-bk" href="#booking">Book Fitting</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero-left">
+    <div class="hero-watermark">COUTURE</div>
+    <div class="hero-season">Jyovirishthas Couture — SS 2026</div>
+    <h1><strong>Jyovirishthas</strong>Style Born<br>From Your<br><em>Imagination</em></h1>
+    <p class="hero-desc">Fully bespoke fashion crafted exclusively for you. We visit your home, take precise measurements, and deliver a garment that fits only you — perfectly.</p>
+    <div class="hero-btns">
+      <a href="#lookbook" class="btn-gold">Browse Lookbook</a>
+      <a href="#visit" class="btn-ghost">Book Home Visit</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- Panel 1: Evening Gown SVG -->
+    <div class="hero-panel">
+      <svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hpbg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2C1A28"/><stop offset="100%" stop-color="#1A0E18"/></linearGradient>
+          <linearGradient id="hpg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F0E8E0"/><stop offset="100%" stop-color="#C8B8A8"/></linearGradient>
+        </defs>
+        <rect width="500" height="420" fill="url(#hpbg1)"/>
+        <ellipse cx="250" cy="415" rx="70" ry="10" fill="rgba(245,240,235,0.08)"/>
+        <path d="M 200 65 Q 250 45 300 65 L 318 182 Q 336 280 352 420 L 148 420 Q 164 280 182 182 Z" fill="url(#hpg1)"/>
+        <path d="M 204 168 Q 250 158 296 168" stroke="#BFA06E" stroke-width="1.5" fill="none"/>
+        <path d="M 195 202 Q 222 222 208 292 Q 194 354 190 420" stroke="rgba(180,160,140,0.3)" stroke-width="1.5" fill="none"/>
+        <path d="M 305 202 Q 278 222 292 292 Q 306 354 310 420" stroke="rgba(180,160,140,0.3)" stroke-width="1.5" fill="none"/>
+        <circle cx="238" cy="116" r="2" fill="#BFA06E"/>
+        <circle cx="250" cy="111" r="1.5" fill="#BFA06E"/>
+        <circle cx="262" cy="116" r="2" fill="#BFA06E"/>
+        <ellipse cx="250" cy="36" rx="22" ry="26" fill="#2C1820"/>
+        <path d="M 228 24 Q 242 10 266 14 Q 282 20 278 36" fill="#1A1014"/>
+        <text x="250" y="18" text-anchor="middle" font-size="10" fill="rgba(191,160,110,0.35)" font-family="serif" font-style="italic">Jyovirishthas Couture</text>
+      </svg>
+      <div class="panel-tag"><div class="panel-tag-label">New Arrival</div><div class="panel-tag-name">The Ivory Drape Gown</div></div>
+    </div>
+    <!-- Panel 2: Suit SVG -->
+    <div class="hero-panel">
+      <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hpbg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1C1814"/><stop offset="100%" stop-color="#120E0C"/></linearGradient>
+          <linearGradient id="hpg2" x1="0.2" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2A2520"/><stop offset="100%" stop-color="#100C0A"/></linearGradient>
+        </defs>
+        <rect width="500" height="220" fill="url(#hpbg2)"/>
+        <path d="M 160 42 L 180 202 L 320 202 L 340 42 Q 312 30 282 52 L 250 80 L 218 52 Q 188 30 160 42 Z" fill="url(#hpg2)"/>
+        <path d="M 218 52 L 224 156 L 250 80 Z" fill="#201C18" stroke="#BFA06E" stroke-width="0.8"/>
+        <path d="M 282 52 L 276 156 L 250 80 Z" fill="#201C18" stroke="#BFA06E" stroke-width="0.8"/>
+        <path d="M 224 156 L 250 80 L 276 156 L 272 202 L 228 202 Z" fill="#F5F0EB"/>
+        <path d="M 246 80 L 243 182 L 250 194 L 257 182 L 254 80 Z" fill="#8B1A1A"/>
+        <path d="M 168 132 L 188 130 L 184 144 L 164 146 Z" fill="#BFA06E" opacity="0.7"/>
+        <circle cx="250" cy="174" r="3.5" fill="#BFA06E" opacity="0.8"/>
+        <circle cx="250" cy="190" r="3.5" fill="#BFA06E" opacity="0.7"/>
+        <ellipse cx="250" cy="40" rx="26" ry="30" fill="#1C1614"/>
+        <text x="250" y="14" text-anchor="middle" font-size="9" fill="rgba(191,160,110,0.35)" font-family="serif" font-style="italic">The Signature Blazer</text>
+      </svg>
+      <div class="panel-tag"><div class="panel-tag-label">Bestseller</div><div class="panel-tag-name">The Signature Blazer</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">Bespoke Fashion <span>✦</span> Made To Measure <span>✦</span> Home Visits Available <span>✦</span> Jyovirishthas Couture 2026 <span>✦</span> Exclusive Designs <span>✦</span> Handcrafted For You <span>✦</span> Bespoke Fashion <span>✦</span> Made To Measure <span>✦</span> Home Visits Available <span>✦</span> Jyovirishthas Couture 2026 <span>✦</span> Exclusive Designs <span>✦</span> Handcrafted For You <span>✦</span></div>
+</div>
+
+<!-- LOOKBOOK -->
+<section class="section" id="lookbook">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;flex-wrap:wrap;gap:16px;">
+    <div>
+      <div class="sec-tag">The 2026 Lookbook</div>
+      <h2 class="sec-title">Our Latest <em>Collection</em></h2>
+    </div>
+    <p style="font-size:13px;color:#B5A49A;max-width:240px;line-height:1.7;text-align:right">Every piece available as bespoke order. Our stylist visits your home with the full collection.</p>
+  </div>
+  <div class="lb-tabs">
+    <button class="lb-tab active" onclick="setTab(this)">All</button>
+    <button class="lb-tab" onclick="setTab(this)">Evening Wear</button>
+    <button class="lb-tab" onclick="setTab(this)">Day Wear</button>
+    <button class="lb-tab" onclick="setTab(this)">Bridal</button>
+    <button class="lb-tab" onclick="setTab(this)">Suits &amp; Tailoring</button>
+    <button class="lb-tab" onclick="setTab(this)">Occasion</button>
+  </div>
+  <div class="lb-grid">
+
+    <!-- Look 1: Evening Gown -->
+    <div class="lb-item">
+      <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="l1bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1A0E20"/><stop offset="100%" stop-color="#2C1A30"/></linearGradient><linearGradient id="l1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F0E8E0"/><stop offset="100%" stop-color="#C8B8A8"/></linearGradient></defs>
+        <rect width="300" height="400" fill="url(#l1bg)"/>
+        <ellipse cx="150" cy="395" rx="65" ry="10" fill="rgba(245,240,235,0.08)"/>
+        <path d="M 108 72 Q 150 52 192 72 L 210 184 Q 228 284 242 400 L 58 400 Q 72 284 90 184 Z" fill="url(#l1g)"/>
+        <path d="M 112 170 Q 150 160 188 170" stroke="#BFA06E" stroke-width="1.5" fill="none"/>
+        <circle cx="140" cy="118" r="2" fill="#BFA06E"/><circle cx="152" cy="113" r="1.5" fill="#BFA06E"/><circle cx="162" cy="118" r="2" fill="#BFA06E"/>
+        <ellipse cx="150" cy="40" rx="20" ry="24" fill="#2C1820"/>
+        <text x="150" y="15" text-anchor="middle" font-size="9" fill="rgba(191,160,110,0.4)" font-family="serif">Evening Wear</text>
+      </svg>
+      <div class="lb-badge">New</div>
+      <div class="lb-overlay">
+        <div class="lb-cat">Evening Wear</div>
+        <div class="lb-name">The Ivory Pleated Gown</div>
+        <div class="lb-price">From ₹12,000 · Bespoke</div>
+      </div>
+      <button class="lb-book" onclick="openFit('The Ivory Pleated Gown')">Book Fitting</button>
+    </div>
+
+    <!-- Look 2: Men's Suit -->
+    <div class="lb-item">
+      <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="l2bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0A0808"/><stop offset="100%" stop-color="#1C1614"/></linearGradient><linearGradient id="l2s" x1="0.2" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2A2420"/><stop offset="100%" stop-color="#100C0A"/></linearGradient></defs>
+        <rect width="300" height="400" fill="url(#l2bg)"/>
+        <path d="M 95 80 L 112 230 L 188 230 L 205 80 Q 178 65 160 90 L 150 115 L 140 90 Q 122 65 95 80 Z" fill="url(#l2s)"/>
+        <path d="M 140 90 L 144 155 L 150 115 Z" fill="#201C18" stroke="#BFA06E" stroke-width="0.8"/>
+        <path d="M 160 90 L 156 155 L 150 115 Z" fill="#201C18" stroke="#BFA06E" stroke-width="0.8"/>
+        <path d="M 144 155 L 150 115 L 156 155 L 153 230 L 147 230 Z" fill="#F5F0EB"/>
+        <path d="M 112 230 L 108 400 L 148 400 L 150 300 L 152 400 L 192 400 L 188 230 Z" fill="#1C1814"/>
+        <path d="M 148 115 L 145 182 L 150 194 L 155 182 L 152 115 Z" fill="#8B1A1A"/>
+        <path d="M 104 132 L 124 130 L 120 142 L 100 144 Z" fill="#BFA06E" opacity="0.7"/>
+        <circle cx="150" cy="173" r="3.5" fill="#BFA06E" opacity="0.8"/>
+        <circle cx="150" cy="189" r="3.5" fill="#BFA06E" opacity="0.7"/>
+        <ellipse cx="150" cy="40" rx="26" ry="30" fill="#1C1614"/>
+        <text x="150" y="14" text-anchor="middle" font-size="9" fill="rgba(191,160,110,0.4)" font-family="serif">Tailoring</text>
+      </svg>
+      <div class="lb-overlay">
+        <div class="lb-cat">Tailoring</div>
+        <div class="lb-name">Midnight Velvet Suit</div>
+        <div class="lb-price">From ₹18,000 · Bespoke</div>
+      </div>
+      <button class="lb-book" onclick="openFit('Midnight Velvet Suit')">Book Fitting</button>
+    </div>
+
+    <!-- Look 3: Bridal Lehenga -->
+    <div class="lb-item">
+      <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="l3bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#200818"/><stop offset="100%" stop-color="#380C20"/></linearGradient><linearGradient id="l3l" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D4156A"/><stop offset="100%" stop-color="#8B0030"/></linearGradient></defs>
+        <rect width="300" height="400" fill="url(#l3bg)"/>
+        <path d="M 118 158 Q 80 205 40 400 L 260 400 Q 220 205 182 158 Z" fill="url(#l3l)"/>
+        <path d="M 40 400 Q 80 372 150 362 Q 220 372 260 400" stroke="#FFD700" stroke-width="2" fill="none"/>
+        <circle cx="88" cy="352" r="4" fill="#FFD700" opacity="0.7"/>
+        <circle cx="150" cy="342" r="5" fill="#FFD700" opacity="0.8"/>
+        <circle cx="212" cy="352" r="4" fill="#FFD700" opacity="0.7"/>
+        <path d="M 122 80 Q 150 68 178 80 L 180 158 L 120 158 Z" fill="#B8104F"/>
+        <ellipse cx="150" cy="42" rx="20" ry="24" fill="#3A1828"/>
+        <circle cx="150" cy="36" r="2.5" fill="#D4156A"/>
+        <text x="150" y="15" text-anchor="middle" font-size="9" fill="rgba(255,215,0,0.4)" font-family="serif">Bridal Collection</text>
+      </svg>
+      <div class="lb-badge">Limited</div>
+      <div class="lb-overlay">
+        <div class="lb-cat">Bridal</div>
+        <div class="lb-name">Crimson Bridal Lehenga</div>
+        <div class="lb-price">From ₹35,000 · Bespoke</div>
+      </div>
+      <button class="lb-book" onclick="openFit('Crimson Bridal Lehenga')">Book Fitting</button>
+    </div>
+
+    <!-- Look 4: Saree -->
+    <div class="lb-item">
+      <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="l4bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0C1820"/><stop offset="100%" stop-color="#162030"/></linearGradient><linearGradient id="l4s" x1="0.3" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1565C0"/><stop offset="100%" stop-color="#0A2472"/></linearGradient></defs>
+        <rect width="300" height="400" fill="url(#l4bg)"/>
+        <path d="M 120 150 Q 90 202 70 302 Q 60 362 65 400 L 115 400 L 118 262 Q 130 212 145 202 Z" fill="url(#l4s)"/>
+        <path d="M 148 80 Q 190 60 230 80 Q 255 122 245 182 Q 235 222 215 242 L 200 202 Q 215 172 208 142 Q 195 112 175 120 L 165 142 L 155 150 Z" fill="#1976D2" opacity="0.85"/>
+        <path d="M 70 400 Q 68 342 72 302 Q 78 262 88 222" stroke="#FFD700" stroke-width="2.5" fill="none" opacity="0.8"/>
+        <path d="M 122 80 Q 150 68 178 80 L 180 150 L 120 150 Z" fill="#0D47A1"/>
+        <circle cx="140" cy="102" r="2" fill="#FFD700"/><circle cx="150" cy="98" r="2.5" fill="#FFD700"/><circle cx="160" cy="102" r="2" fill="#FFD700"/>
+        <ellipse cx="150" cy="40" rx="20" ry="24" fill="#1A2A38"/>
+        <text x="150" y="15" text-anchor="middle" font-size="9" fill="rgba(100,160,255,0.4)" font-family="serif">Occasion Wear</text>
+      </svg>
+      <div class="lb-badge">Bestseller</div>
+      <div class="lb-overlay">
+        <div class="lb-cat">Occasion Wear</div>
+        <div class="lb-name">Royal Blue Silk Saree</div>
+        <div class="lb-price">From ₹14,000 · Bespoke</div>
+      </div>
+      <button class="lb-book" onclick="openFit('Royal Blue Silk Saree')">Book Fitting</button>
+    </div>
+
+    <!-- Look 5: Anarkali -->
+    <div class="lb-item">
+      <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="l5bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0E1A0A"/><stop offset="100%" stop-color="#1A2E14"/></linearGradient><linearGradient id="l5k" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2E7D32"/><stop offset="100%" stop-color="#1B5E20"/></linearGradient></defs>
+        <rect width="300" height="400" fill="url(#l5bg)"/>
+        <path d="M 132 282 L 125 400 L 148 400 L 150 342 L 152 400 L 175 400 L 168 282 Z" fill="#1B5E20"/>
+        <path d="M 115 80 Q 150 67 185 80 L 195 202 Q 210 282 220 400 L 80 400 Q 90 282 105 202 Z" fill="url(#l5k)"/>
+        <path d="M 128 80 Q 150 94 172 80" stroke="#FFD700" stroke-width="1.5" fill="none"/>
+        <circle cx="136" cy="84" r="1.5" fill="#FFD700"/><circle cx="150" cy="88" r="2" fill="#FFD700"/><circle cx="164" cy="84" r="1.5" fill="#FFD700"/>
+        <path d="M 82 382 Q 150 362 218 382" stroke="#FFD700" stroke-width="2" fill="none"/>
+        <circle cx="150" cy="357" r="3.5" fill="#FFD700" opacity="0.8"/>
+        <ellipse cx="150" cy="40" rx="20" ry="24" fill="#1A2E14"/>
+        <text x="150" y="15" text-anchor="middle" font-size="9" fill="rgba(100,180,100,0.4)" font-family="serif">Day Wear</text>
+      </svg>
+      <div class="lb-overlay">
+        <div class="lb-cat">Day Wear</div>
+        <div class="lb-name">Emerald Anarkali Suit</div>
+        <div class="lb-price">From ₹8,500 · Bespoke</div>
+      </div>
+      <button class="lb-book" onclick="openFit('Emerald Anarkali Suit')">Book Fitting</button>
+    </div>
+
+    <!-- Look 6: Blazer Coord -->
+    <div class="lb-item">
+      <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="l6bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#200A0A"/><stop offset="100%" stop-color="#300E0E"/></linearGradient><linearGradient id="l6c" x1="0.2" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D4A0A0"/><stop offset="100%" stop-color="#A86868"/></linearGradient></defs>
+        <rect width="300" height="400" fill="url(#l6bg)"/>
+        <path d="M 105 212 Q 95 312 88 400 L 148 400 L 150 302 L 152 400 L 212 400 Q 205 312 195 212 Z" fill="#C48888"/>
+        <path d="M 88 62 L 105 212 L 195 212 L 212 62 Q 185 50 168 70 L 150 98 L 132 70 Q 115 50 88 62 Z" fill="url(#l6c)"/>
+        <path d="M 132 70 L 136 140 L 150 98 Z" fill="#B87878" stroke="#FFD4D4" stroke-width="0.8"/>
+        <path d="M 168 70 L 164 140 L 150 98 Z" fill="#B87878" stroke="#FFD4D4" stroke-width="0.8"/>
+        <path d="M 136 140 L 150 98 L 164 140 L 160 212 L 140 212 Z" fill="#F5F0EB"/>
+        <rect x="105" y="207" width="90" height="10" rx="5" fill="#8B4545"/>
+        <rect x="146" y="205" width="8" height="14" rx="2" fill="#BFA06E"/>
+        <ellipse cx="150" cy="38" rx="20" ry="24" fill="#200A0A"/>
+        <circle cx="130" cy="44" r="4" fill="#BFA06E" opacity="0.75"/>
+        <circle cx="170" cy="44" r="4" fill="#BFA06E" opacity="0.75"/>
+        <text x="150" y="15" text-anchor="middle" font-size="9" fill="rgba(230,180,180,0.4)" font-family="serif">Occasion Wear</text>
+      </svg>
+      <div class="lb-overlay">
+        <div class="lb-cat">Occasion Wear</div>
+        <div class="lb-name">Blush Power Blazer Co-ord</div>
+        <div class="lb-price">From ₹10,500 · Bespoke</div>
+      </div>
+      <button class="lb-book" onclick="openFit('Blush Power Blazer Co-ord')">Book Fitting</button>
+    </div>
+
+  </div>
+  <div style="text-align:center;margin-top:40px">
+    <a href="#booking" class="btn-ink" style="padding:14px 44px">Book a Fitting for Any Design</a>
+  </div>
+</section>
+
+<!-- HOME VISIT -->
+<section class="section dark-bg" id="visit">
+  <div class="hv-grid">
+    <div>
+      <div class="hv-tag">Signature Service</div>
+      <h2 class="hv-title">We Come <em>To You</em><br>For Your Perfect Fit</h2>
+      <p class="hv-desc">Our master tailors visit your home, office or hotel. We bring fabric swatches, design portfolios and all tools for a complete bespoke consultation — at your convenience.</p>
+      <div class="hv-steps">
+        <div class="hv-step"><div class="hv-step-num">01</div><div><h4>Book Your Appointment</h4><p>Choose any date and time. Available 7 days, morning to evening.</p></div></div>
+        <div class="hv-step"><div class="hv-step-num">02</div><div><h4>We Arrive With Everything</h4><p>Stylist brings 50+ fabric swatches, full lookbook, sketch pads and measurement tools.</p></div></div>
+        <div class="hv-step"><div class="hv-step-num">03</div><div><h4>Design Together</h4><p>Choose silhouettes, customise any design, pick fabric. We sketch on the spot.</p></div></div>
+        <div class="hv-step"><div class="hv-step-num">04</div><div><h4>Crafted &amp; Delivered</h4><p>Handcrafted in 2–4 weeks. Delivered with a final home fitting included.</p></div></div>
+      </div>
+      <div class="hv-btns">
+        <a href="#booking" class="btn-gold">Book a Home Visit</a>
+        <a href="mailto:vishnuvardhan.kr04@gmail.com?subject=Home%20Visit%20Booking&body=Hi%2C%20I%20want%20to%20book%20a%20home%20visit%20for%20measurements" target="_blank" class="btn-wa">📧 Email Us</a>
+      </div>
+    </div>
+    <div class="hv-cards">
+      <div class="hv-card"><span class="hv-card-icon">📐</span><h4>28-Point Measurements</h4><p>Precision protocol for a garment that fits only your body — perfectly every time.</p></div>
+      <div class="hv-card"><span class="hv-card-icon">🎨</span><h4>Live Design Sketching</h4><p>Designer sketches your concept in real time. You approve before any cut is made.</p></div>
+      <div class="hv-card wide"><span class="hv-card-icon">📖</span><h4>Full Lookbook at Your Door</h4><p>The entire Jyovirishthas 2026 collection — every design, every fabric, every detail — presented personally in your home for a relaxed experience.</p></div>
+      <div class="hv-card"><span class="hv-card-icon">🧵</span><h4>50+ Fabric Swatches</h4><p>Silks, linens, crepes, velvets, brocades — feel every fabric before you choose.</p></div>
+      <div class="hv-card"><span class="hv-card-icon">👑</span><h4>Senior Tailors Only</h4><p>All visits by Jyovirishthas senior tailors with 10+ years of expertise.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SWATCHES -->
+<section class="section" id="swatches">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+    <div>
+      <div class="sec-tag">Fabric Library</div>
+      <h2 class="sec-title">Our <em>Materials</em></h2>
+    </div>
+    <a href="#booking" class="btn-line">Request Swatches</a>
+  </div>
+  <div class="sw-grid">
+    <div class="swatch" onclick="showToast('Ivory Silk selected!')"><div class="swatch-color" style="background:#F5F0EB;border:1px solid #E0D8CE"></div><div class="swatch-name">Ivory Silk</div></div>
+    <div class="swatch" onclick="showToast('Midnight selected!')"><div class="swatch-color" style="background:#1A1018"></div><div class="swatch-name">Midnight</div></div>
+    <div class="swatch" onclick="showToast('Blush Crepe selected!')"><div class="swatch-color" style="background:#E8B4B8"></div><div class="swatch-name">Blush Crepe</div></div>
+    <div class="swatch" onclick="showToast('Warm Taupe selected!')"><div class="swatch-color" style="background:#7A6E64"></div><div class="swatch-name">Warm Taupe</div></div>
+    <div class="swatch" onclick="showToast('Forest Linen selected!')"><div class="swatch-color" style="background:#2C4A3E"></div><div class="swatch-name">Forest Linen</div></div>
+    <div class="swatch" onclick="showToast('Champagne selected!')"><div class="swatch-color" style="background:#BFA06E"></div><div class="swatch-name">Champagne</div></div>
+    <div class="swatch" onclick="showToast('Deep Plum selected!')"><div class="swatch-color" style="background:#4A3C5C"></div><div class="swatch-name">Deep Plum</div></div>
+    <div class="swatch" onclick="showToast('Dove Grey selected!')"><div class="swatch-color" style="background:#C8D4D8"></div><div class="swatch-name">Dove Grey</div></div>
+    <div class="swatch" onclick="showToast('Crimson selected!')"><div class="swatch-color" style="background:#8B1A1A"></div><div class="swatch-name">Crimson</div></div>
+    <div class="swatch" onclick="showToast('Navy Wool selected!')"><div class="swatch-color" style="background:#2C3E5C"></div><div class="swatch-name">Navy Wool</div></div>
+    <div class="swatch" onclick="showToast('Peach Silk selected!')"><div class="swatch-color" style="background:#D4A574"></div><div class="swatch-name">Peach Silk</div></div>
+    <div class="swatch" onclick="showToast('Dark Mahogany selected!')"><div class="swatch-color" style="background:#3C2820"></div><div class="swatch-name">Dark Mahogany</div></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="section stone-bg" id="booking">
+  <div class="bk-grid">
+    <div>
+      <div class="sec-tag">Book Now</div>
+      <h2 class="bk-title">Book Your<br><em>Home Measurement</em><br>Visit</h2>
+      <p class="bk-desc">Schedule a private appointment. We come to you — relaxed, personal, entirely on your terms. No obligation to order.</p>
+      <ul class="bk-perks">
+        <li>Free home visit for orders over ₹5,000</li>
+        <li>Available 7 days, 9am – 8pm</li>
+        <li>Full lookbook &amp; swatches brought to you</li>
+        <li>Measurements completed in 45–60 minutes</li>
+        <li>Final delivery fitting session included</li>
+        <li>Email confirmation sent instantly</li>
+      </ul>
+      <div class="bk-contact">
+        <a href="mailto:vishnuvardhan.kr04@gmail.com?subject=Home%20Visit%20Booking&body=Hi%2C%20I%20want%20to%20book%20a%20home%20visit%20from%20Jyovirishthas%20Couture" target="_blank" class="btn-wa">📧 Email Now</a>
+        <a href="tel:+91XXXXXXXXXX" class="btn-ink">📞 Call Us</a>
+      </div>
+    </div>
+    <div class="bk-form">
+      <div class="bk-form-title">Book a Home Visit</div>
+      <div class="bk-form-sub">We will confirm your appointment within 2 hours</div>
+      <div class="fr"><label>Full Name *</label><input type="text" id="fName" placeholder="Your full name"></div>
+      <div class="grid2">
+        <div class="fr"><label>Phone *</label><input type="tel" id="fPhone" placeholder="+91 XXXXX XXXXX"></div>
+        <div class="fr"><label>Email</label><input type="email" id="fEmail" placeholder="your@email.com"></div>
+      </div>
+      <div class="fr"><label>Your Address *</label><input type="text" id="fAddr" placeholder="Home / Office / Hotel address"></div>
+      <div class="grid2">
+        <div class="fr"><label>Preferred Date *</label><input type="date" id="fDate"></div>
+        <div class="fr"><label>Preferred Time</label>
+          <select id="fTime">
+            <option value="">Select time</option>
+            <option>Morning (9am – 12pm)</option>
+            <option>Afternoon (12pm – 4pm)</option>
+            <option>Evening (4pm – 8pm)</option>
+          </select>
+        </div>
+      </div>
+      <div class="fr"><label>What Are You Looking For? *</label>
+        <select id="fType">
+          <option value="">Select garment type</option>
+          <option>Evening / Occasion Wear</option>
+          <option>Bridal / Wedding Lehenga</option>
+          <option>Tailored Suit / Blazer</option>
+          <option>Salwar / Kurta / Anarkali</option>
+          <option>Saree Blouse</option>
+          <option>Full Wardrobe Consultation</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="fr"><label>Notes / Special Requests</label><textarea id="fNotes" placeholder="Tell us about your vision, upcoming occasion, or any specific design ideas…"></textarea></div>
+      <div class="sub-row">
+        <button class="wa-sub" onclick="submitFashion()">📧 Book via Email</button>
+        <a class="call-sub" href="tel:+91XXXXXXXXXX">📞 Call to Book</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section bone-bg">
+  <div class="centered">
+    <div class="sec-tag" style="justify-content:center">Client Stories</div>
+    <h2 class="sec-title">Dressed to <em>Feel Extraordinary</em></h2>
+  </div>
+  <div class="te-grid">
+    <div class="te-card"><div class="te-stars">★★★★★</div><p class="te-text">"The Jyovirishthas stylist arrived at my home and the experience felt so personal. My gown was absolutely stunning — every curve was considered."</p><div class="te-name">Priya Anand</div><div class="te-occasion">Evening Gown — Wedding Guest</div></div>
+    <div class="te-card"><div class="te-stars">★★★★★</div><p class="te-text">"I've worn bespoke before but Jyovirishthas Couture is on a different level. The home visit was relaxed and my suit was absolutely impeccable."</p><div class="te-name">Arjun Sharma</div><div class="te-occasion">Bespoke Suit — Black Tie Event</div></div>
+    <div class="te-card"><div class="te-stars">★★★★★</div><p class="te-text">"They brought the full lookbook and swatches to my home. I could feel everything at my kitchen table. My bridal lehenga made me cry with joy."</p><div class="te-name">Meera &amp; Ravi</div><div class="te-occasion">Bridal Lehenga — Custom Design</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-grid">
+    <div>
+      <span class="ft-logo">Jyovirishthas <em>Couture</em></span>
+      <p class="ft-desc">Bespoke fashion for those who believe clothing is the most intimate form of self-expression. Made by hand. Made for you. Delivered to your door.</p>
+      <div class="ft-contact">📞 <a href="tel:+91XXXXXXXXXX">+91 XXXXXXXXXX</a></div>
+      <div class="ft-contact">📧 <a href="mailto:hello@jyovirishthas.com">hello@jyovirishthas.com</a></div>
+      <div class="ft-contact">📍 Your City, India</div>
+      <a class="ft-wa" href="mailto:vishnuvardhan.kr04@gmail.com" target="_blank">📧 Email Us</a>
+    </div>
+    <div class="ft-col"><h4>Collections</h4><ul><li><a href="#lookbook">Evening Wear</a></li><li><a href="#lookbook">Bridal &amp; Wedding</a></li><li><a href="#lookbook">Day Wear</a></li><li><a href="#lookbook">Suits &amp; Tailoring</a></li><li><a href="#lookbook">Lookbook 2026</a></li></ul></div>
+    <div class="ft-col"><h4>Services</h4><ul><li><a href="#visit">Home Visits</a></li><li><a href="#booking">Book Fitting</a></li><li><a href="#swatches">Fabric Swatches</a></li><li><a href="#booking">Alterations</a></li></ul></div>
+    <div class="ft-col"><h4>Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="food.html">Food Delivery</a></li><li><a href="events.html">Events</a></li><li><a href="tel:+91XXXXXXXXXX">Call Us</a></li></ul></div>
+  </div>
+  <div class="ft-bottom">
+    <p>© 2026 Jyovirishthas Couture. All rights reserved.</p>
+    <p>Crafted with precision. Worn with purpose. ✦</p>
+  </div>
+</footer>
+
+<!-- FITTING MODAL -->
+<div class="modal-bg" id="fitModal">
+  <div class="modal">
+    <div class="modal-hd"><h3>✂️ Book a Fitting</h3><button class="modal-x" onclick="closeFit()">✕</button></div>
+    <div class="modal-bd">
+      <div class="modal-info">Selected: <strong id="fitItem">—</strong><br>Enter your details and we will arrange a home visit.</div>
+      <div class="fr"><label>Name *</label><input type="text" id="mName" placeholder="Your full name"></div>
+      <div class="fr"><label>Phone *</label><input type="tel" id="mPhone" placeholder="+91 XXXXX XXXXX"></div>
+      <div class="fr"><label>City / Area</label><input type="text" id="mCity" placeholder="Your city or area"></div>
+      <div class="fr"><label>Preferred Date</label><input type="date" id="mDate"></div>
+      <div class="modal-btns">
+        <button class="wa-sub" style="flex:1" onclick="submitFit()">📧 Book via Email</button>
+        <a class="call-sub" href="tel:+91XXXXXXXXXX" style="flex:1;text-align:center">📞 Call Now</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a class="wa-float" href="mailto:vishnuvardhan.kr04@gmail.com?subject=Bespoke%20Fashion%20Enquiry&body=Hi%2C%20I%20am%20interested%20in%20bespoke%20fashion%20from%20Jyovirishthas%20Couture" target="_blank" title="Email Us">📧</a>
+<div class="toast" id="toast"></div>
+
+<script>
+const BOOKING_EMAIL='vishnuvardhan.kr04@gmail.com';
+
+function setTab(btn){document.querySelectorAll('.lb-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+
+function openFit(item){document.getElementById('fitItem').textContent=item;document.getElementById('fitModal').classList.add('open');}
+function closeFit(){document.getElementById('fitModal').classList.remove('open');}
+document.getElementById('fitModal').addEventListener('click',function(e){if(e.target===this)closeFit();});
+
+function submitFit(){
+  const n=document.getElementById('mName').value.trim();
+  const p=document.getElementById('mPhone').value.trim();
+  const item=document.getElementById('fitItem').textContent;
+  const c=document.getElementById('mCity').value.trim();
+  const d=document.getElementById('mDate').value;
+  if(!n){showToast('❌ Please enter your name!');return;}
+  if(!p){showToast('❌ Please enter your phone!');return;}
+  let m=`FITTING REQUEST — Jyovirishthas Couture\n\nName: ${n}\nPhone: ${p}\nGarment: ${item}`;
+  if(c) m+=`\nCity: ${c}`;
+  if(d) m+=`\nDate: ${d}`;
+  m+=`\n\nSent from Jyovirishthas Couture Website`;
+  const subj = encodeURIComponent('Fitting Request - Jyovirishthas Couture');
+  window.location.href = `mailto:${BOOKING_EMAIL}?subject=${subj}&body=${encodeURIComponent(m)}`;
+  closeFit();showToast('✅ Fitting request sent via Email!');
+}
+
+function submitFashion(){
+  const n=document.getElementById('fName').value.trim();
+  const p=document.getElementById('fPhone').value.trim();
+  const a=document.getElementById('fAddr').value.trim();
+  const d=document.getElementById('fDate').value;
+  const t=document.getElementById('fType').value;
+  if(!n){showToast('❌ Please enter your name!');return;}
+  if(!p){showToast('❌ Please enter your phone!');return;}
+  if(!a){showToast('❌ Please enter your address!');return;}
+  if(!d){showToast('❌ Please select a preferred date!');return;}
+  if(!t){showToast('❌ Please select garment type!');return;}
+  const e=document.getElementById('fEmail').value.trim();
+  const tm=document.getElementById('fTime').value;
+  const nt=document.getElementById('fNotes').value.trim();
+  let m=`HOME VISIT BOOKING — Jyovirishthas Couture\n\nName: ${n}\nPhone: ${p}`;
+  if(e) m+=`\nCustomer Email: ${e}`;
+  m+=`\nAddress: ${a}\nDate: ${d}`;
+  if(tm) m+=`\nTime: ${tm}`;
+  m+=`\nGarment: ${t}`;
+  if(nt) m+=`\nNotes: ${nt}`;
+  m+=`\n\nSent from Jyovirishthas Couture Website`;
+  const subj = encodeURIComponent('Home Visit Booking - Jyovirishthas Couture');
+  window.location.href = `mailto:${BOOKING_EMAIL}?subject=${subj}&body=${encodeURIComponent(m)}`;
+  showToast('✅ Home visit booking sent via Email!');
+  ['fName','fPhone','fEmail','fAddr','fDate','fNotes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('fTime').value='';document.getElementById('fType').value='';
+}
+
+let tt;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3000);}
+</script>
+</body>
+</html>

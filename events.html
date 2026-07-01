@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jyovirishthas — Events & Celebrations</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#C9A84C;--gold2:#E8C96B;--deep:#080604;--cream:#F7F1E8;--rose:#D4697A;--ink:#1A1208;}
+  html{scroll-behavior:smooth;background:#080604;}
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#080604;background:var(--deep);color:#F7F1E8;color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden;min-height:100vh;}
+
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;z-index:200;padding:20px 60px;display:flex;justify-content:space-between;align-items:center;transition:background 0.4s;}
+  nav.scrolled{background:rgba(8,6,4,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.15);}
+  .logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--gold);letter-spacing:0.08em;text-decoration:none;}
+  .logo span{font-style:italic;color:var(--cream);font-size:1rem;}
+  nav ul{list-style:none;display:flex;gap:36px;}
+  nav ul a{color:rgba(247,241,232,0.75);text-decoration:none;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.3s;}
+  nav ul a:hover{color:var(--gold);}
+  .nav-cta{background:var(--gold)!important;color:var(--deep)!important;padding:9px 22px;font-weight:600;opacity:1!important;}
+  .nav-cta:hover{background:var(--gold2)!important;}
+
+  /* HERO */
+  .hero{background:#080604;min-height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;}
+  .hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(8,6,4,0.92) 0%,rgba(8,6,4,0.55) 60%,rgba(8,6,4,0.2) 100%);}
+  .hero-inner{position:relative;z-index:2;padding:100px 60px;max-width:720px;}
+  .hero-pre{font-size:0.7rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:14px;}
+  .hero-pre::before{content:'';width:36px;height:1px;background:var(--gold);}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(3.2rem,7vw,7rem);line-height:1.0;font-weight:900;margin-bottom:28px;}
+  .hero h1 .brand{color:var(--gold);font-style:italic;display:block;}
+  .hero p{font-size:1rem;line-height:1.85;color:rgba(247,241,232,0.6);max-width:520px;margin-bottom:44px;}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-gold{background:var(--gold);color:var(--deep);padding:15px 36px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;transition:all 0.3s;text-decoration:none;display:inline-block;}
+  .btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,0.35);}
+  .btn-border{background:transparent;color:var(--cream);padding:15px 36px;border:1px solid rgba(247,241,232,0.25);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;transition:all 0.3s;text-decoration:none;display:inline-block;}
+  .btn-border:hover{border-color:var(--gold);color:var(--gold);}
+  .hero-scroll{position:absolute;bottom:40px;right:60px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(247,241,232,0.4);}
+  .scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--gold),transparent);}
+
+  /* INTRO STRIP */
+  .intro-strip{background:#080604;padding:64px 60px;display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr 1px 1fr;align-items:center;gap:0;border-top:1px solid rgba(201,168,76,0.12);border-bottom:1px solid rgba(201,168,76,0.12);}
+  .intro-item{padding:0 40px;text-align:center;}
+  .intro-icon{font-size:2rem;margin-bottom:12px;display:block;}
+  .intro-label{font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;display:block;}
+  .intro-text{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--cream);}
+  .intro-divider{width:1px;height:60px;background:rgba(201,168,76,0.18);}
+
+  /* ABOUT */
+  .about-section{background:#080604;padding:100px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+  .about-visual{position:relative;}
+  .about-img-main{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;}
+  .about-img-float{position:absolute;bottom:-30px;right:-30px;width:55%;aspect-ratio:1;object-fit:cover;border:6px solid var(--deep);}
+  .about-content{}
+  .sec-tag{font-size:0.7rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:12px;}
+  .sec-tag::before{content:'';width:28px;height:1px;background:var(--gold);}
+  .about-content h2{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:700;line-height:1.12;margin-bottom:24px;}
+  .about-content h2 em{font-style:italic;color:var(--gold);}
+  .about-content p{font-size:0.95rem;line-height:1.85;color:rgba(247,241,232,0.6);margin-bottom:16px;}
+  .about-values{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px;}
+  .av-item{padding:20px;background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.12);}
+  .av-icon{font-size:1.4rem;margin-bottom:8px;display:block;}
+  .av-title{font-size:0.82rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);}
+
+  /* SERVICES */
+  .services-section{padding:100px 60px;background:rgba(201,168,76,0.03);}
+  .sec-header{text-align:center;margin-bottom:64px;}
+  .sec-header h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:700;line-height:1.15;margin-top:14px;}
+  .sec-header h2 em{font-style:italic;color:var(--gold);}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,168,76,0.1);max-width:1100px;margin:0 auto;}
+  .svc-card{background:var(--deep);padding:44px 36px;position:relative;overflow:hidden;transition:background 0.4s;cursor:pointer;}
+  .svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--rose));transform:scaleX(0);transition:transform 0.4s;transform-origin:left;}
+  .svc-card:hover{background:rgba(201,168,76,0.05);}
+  .svc-card:hover::after{transform:scaleX(1);}
+  .svc-num{font-family:'Playfair Display',serif;font-size:5rem;font-weight:900;color:rgba(201,168,76,0.05);position:absolute;top:16px;right:24px;line-height:1;}
+  .svc-icon{font-size:2.2rem;margin-bottom:20px;display:block;position:relative;z-index:1;}
+  .svc-card h3{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;margin-bottom:12px;position:relative;z-index:1;}
+  .svc-card p{font-size:0.88rem;line-height:1.72;color:rgba(247,241,232,0.5);position:relative;z-index:1;}
+
+  /* GALLERY */
+  .gallery-section{background:#080604;padding:80px 0;}
+  .gallery-section .sec-header{padding:0 60px;}
+  .gallery-mosaic{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:300px 300px;gap:4px;margin-top:48px;}
+  .gm-item{overflow:hidden;position:relative;cursor:pointer;}
+  .gm-item:nth-child(1){grid-row:span 2;}
+  .gm-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.7s;}
+  .gm-item:hover img{transform:scale(1.07);}
+  .gm-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,6,4,0.88),transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;opacity:0;transition:opacity 0.4s;}
+  .gm-item:hover .gm-overlay{opacity:1;}
+  .gm-overlay span{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);}
+  .gm-overlay h4{font-family:'Playfair Display',serif;font-size:1.15rem;margin-top:4px;}
+  .gm-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:4rem;background:rgba(201,168,76,0.06);}
+
+  /* PROCESS */
+  .process-section{padding:100px 60px;background:var(--ink);}
+  .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;position:relative;}
+  .process-grid::before{content:'';position:absolute;top:36px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,var(--gold),rgba(201,168,76,0.2));}
+  .proc-item{padding:0 24px;text-align:center;position:relative;}
+  .proc-circle{width:72px;height:72px;border-radius:50%;background:var(--deep);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:1.6rem;position:relative;z-index:1;}
+  .proc-item h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:10px;}
+  .proc-item p{font-size:0.82rem;color:rgba(247,241,232,0.5);line-height:1.7;}
+
+  /* PACKAGES */
+  .packages-section{background:#080604;padding:100px 60px;}
+  .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:64px auto 0;}
+  .pkg-card{border:1px solid rgba(201,168,76,0.15);padding:44px 32px;position:relative;transition:all 0.4s;}
+  .pkg-card:hover:not(.featured){background:rgba(201,168,76,0.04);transform:translateY(-4px);}
+  .pkg-card.featured{background:linear-gradient(160deg,rgba(201,168,76,0.12),rgba(212,105,122,0.06));border-color:var(--gold);}
+  .pkg-tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--rose);color:white;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;padding:4px 14px;border-radius:20px;white-space:nowrap;}
+  .pkg-name{font-family:'Playfair Display',serif;font-size:1rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+  .pkg-tagline{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin-bottom:6px;}
+  .pkg-desc{font-size:0.82rem;color:rgba(247,241,232,0.45);margin-bottom:28px;}
+  .pkg-list{list-style:none;margin-bottom:32px;}
+  .pkg-list li{padding:9px 0;border-bottom:1px solid rgba(201,168,76,0.08);font-size:0.85rem;color:rgba(247,241,232,0.65);display:flex;align-items:center;gap:10px;}
+  .pkg-list li::before{content:'✦';color:var(--gold);font-size:0.55rem;flex-shrink:0;}
+
+  /* CTA */
+  .cta-section{background:#080604;padding:120px 60px;position:relative;overflow:hidden;text-align:center;}
+  .cta-section::before{content:'JYOVIRISHTHAS';font-family:'Playfair Display',serif;font-size:12vw;font-weight:900;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:rgba(201,168,76,0.03);white-space:nowrap;pointer-events:none;}
+  .cta-inner{position:relative;z-index:1;}
+  .cta-inner h2{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,4.5rem);margin-bottom:20px;line-height:1.1;}
+  .cta-inner h2 em{font-style:italic;color:var(--gold);}
+  .cta-inner p{font-size:1rem;color:rgba(247,241,232,0.55);max-width:500px;margin:0 auto 48px;line-height:1.8;}
+  .contact-form{max-width:600px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .contact-form input,.contact-form select,.contact-form textarea{background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.18);padding:14px 18px;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.3s;width:100%;}
+  .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--gold);}
+  .contact-form input::placeholder,.contact-form textarea::placeholder{color:rgba(247,241,232,0.3);}
+  .contact-form select option{background:var(--deep);}
+  .contact-form .full{grid-column:span 2;}
+  .contact-form textarea{min-height:110px;resize:vertical;}
+
+  /* FOOTER */
+  footer{background:rgba(0,0,0,0.6);padding:60px;border-top:1px solid rgba(201,168,76,0.1);}
+  .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:48px;}
+  .f-logo{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold);font-weight:700;margin-bottom:14px;display:block;letter-spacing:0.06em;}
+  .f-logo span{font-style:italic;color:var(--cream);}
+  .f-about{font-size:0.85rem;color:rgba(247,241,232,0.38);line-height:1.8;margin-bottom:24px;}
+  .f-contact-item{font-size:0.82rem;color:rgba(247,241,232,0.5);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+  .f-col h4{font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
+  .f-col ul{list-style:none;}
+  .f-col ul li{margin-bottom:9px;}
+  .f-col ul a{color:rgba(247,241,232,0.42);text-decoration:none;font-size:0.85rem;transition:color 0.3s;}
+  .f-col ul a:hover{color:var(--gold);}
+  .footer-bottom{border-top:1px solid rgba(201,168,76,0.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;color:rgba(247,241,232,0.25);}
+
+  @media(max-width:900px){
+    nav{padding:18px 24px;}nav ul{display:none;}
+    .hero-inner{padding:80px 24px;}
+    .intro-strip{grid-template-columns:1fr 1fr;padding:40px 24px;}
+    .intro-divider{display:none;}
+    .about-section{grid-template-columns:1fr;padding:60px 24px;}
+    .about-img-float{display:none;}
+    .services-section,.packages-section,.process-section{padding:60px 24px;}
+    .services-grid,.pkg-grid{grid-template-columns:1fr;}
+    .process-grid{grid-template-columns:1fr 1fr;}
+    .process-grid::before{display:none;}
+    .gallery-mosaic{grid-template-columns:1fr;grid-template-rows:auto;}
+    .gm-item:nth-child(1){grid-row:auto;}
+    .gm-item{height:260px;}
+    .cta-section{padding:60px 24px;}
+    .contact-form{grid-template-columns:1fr;}
+    .contact-form .full{grid-column:span 1;}
+    footer{padding:40px 24px;}
+    .footer-top{grid-template-columns:1fr;gap:32px;}
+    .footer-bottom{flex-direction:column;gap:8px;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="logo" href="#">Jyovirishthas <span>Events</span></a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#contact" class="nav-cta">Book Event</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.pexels.com/photos/1114425/pexels-photo-1114425.jpeg?auto=compress&cs=tinysrgb&w=1600&h=900&fit=crop" alt="Event" onerror="this.style.display='none'">
+  </div>
+  <div class="hero-inner">
+    <div class="hero-pre">Crafting Moments Worth Remembering</div>
+    <h1>
+      Where Every<br>Celebration Becomes
+      <span class="brand">Jyovirishthas</span>
+    </h1>
+    <p>From intimate birthday gatherings to grand weddings and corporate galas — Jyovirishthas transforms your special moments into extraordinary, lifelong memories.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-gold">Plan My Event</a>
+      <a href="#gallery" class="btn-border">See Our Work</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<!-- INTRO STRIP -->
+<div class="intro-strip">
+  <div class="intro-item"><span class="intro-icon">🎂</span><span class="intro-label">Birthdays</span><span class="intro-text">Milestone Celebrations</span></div>
+  <div class="intro-divider"></div>
+  <div class="intro-item"><span class="intro-icon">💍</span><span class="intro-label">Weddings</span><span class="intro-text">Dreamy Ceremonies</span></div>
+  <div class="intro-divider"></div>
+  <div class="intro-item"><span class="intro-icon">🏢</span><span class="intro-label">Corporate</span><span class="intro-text">Professional Events</span></div>
+  <div class="intro-divider"></div>
+  <div class="intro-item"><span class="intro-icon">✨</span><span class="intro-label">All Functions</span><span class="intro-text">Every Occasion</span></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-visual">
+    <img class="about-img-main" src="https://images.pexels.com/photos/1405528/pexels-photo-1405528.jpeg?auto=compress&cs=tinysrgb&w=600&h=750&fit=crop" alt="About" onerror="this.style.background='rgba(201,168,76,0.08)'">
+    <img class="about-img-float" src="https://images.pexels.com/photos/587741/pexels-photo-587741.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="About" onerror="this.style.display='none'">
+  </div>
+  <div class="about-content">
+    <div class="sec-tag">Who We Are</div>
+    <h2>We Are <em>Jyovirishthas</em> — Your Event Partners</h2>
+    <p>Jyovirishthas is a passionate team of event designers, decorators, coordinators, and caterers united by one purpose: to make your celebrations truly unforgettable.</p>
+    <p>We believe every event tells a story — and we are here to help you tell yours beautifully, whether it's a grand 500-guest wedding or an intimate family birthday dinner.</p>
+    <div class="about-values">
+      <div class="av-item"><span class="av-icon">🌟</span><div class="av-title">Creative Vision</div></div>
+      <div class="av-item"><span class="av-icon">🤝</span><div class="av-title">Personal Attention</div></div>
+      <div class="av-item"><span class="av-icon">💎</span><div class="av-title">Premium Quality</div></div>
+      <div class="av-item"><span class="av-icon">⏰</span><div class="av-title">Always On Time</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="sec-header">
+    <div class="sec-tag" style="display:flex;align-items:center;justify-content:center;gap:12px"><span style="width:28px;height:1px;background:var(--gold);display:inline-block"></span>What We Offer<span style="width:28px;height:1px;background:var(--gold);display:inline-block"></span></div>
+    <h2>Every Event, <em>Perfectly Executed</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card"><span class="svc-num">01</span><span class="svc-icon">🎂</span><h3>Birthday Parties</h3><p>Kids birthdays, adult milestones, surprise parties — we plan every detail from theme décor to entertainment to make the birthday person feel truly special.</p></div>
+    <div class="svc-card"><span class="svc-num">02</span><span class="svc-icon">💍</span><h3>Weddings &amp; Engagements</h3><p>Traditional, modern, or fusion — we design ceremonies and receptions that reflect your love story with stunning mandaps, floral arrangements, and flawless coordination.</p></div>
+    <div class="svc-card"><span class="svc-num">03</span><span class="svc-icon">🍼</span><h3>Baby Showers &amp; Naming</h3><p>Celebrate new arrivals with beautiful themes, curated decorations, and warm gatherings that the whole family will cherish forever.</p></div>
+    <div class="svc-card"><span class="svc-num">04</span><span class="svc-icon">🏢</span><h3>Corporate Functions</h3><p>Product launches, office parties, award nights, and team events — professional execution with creative flair that leaves a lasting impression on your guests.</p></div>
+    <div class="svc-card"><span class="svc-num">05</span><span class="svc-icon">🎓</span><h3>Graduations &amp; Achievements</h3><p>Mark academic success and personal achievements with personalised banners, photo setups, celebration dinners, and proud family moments.</p></div>
+    <div class="svc-card"><span class="svc-num">06</span><span class="svc-icon">🥂</span><h3>Anniversaries &amp; Reunions</h3><p>Silver jubilees, golden anniversaries, family reunions — recreate cherished memories and add new ones with Jyovirishthas at your side.</p></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="sec-header">
+    <div class="sec-tag" style="display:flex;align-items:center;justify-content:center;gap:12px"><span style="width:28px;height:1px;background:var(--gold);display:inline-block"></span>Our Portfolio<span style="width:28px;height:1px;background:var(--gold);display:inline-block"></span></div>
+    <h2>Moments We Have <em>Crafted</em></h2>
+  </div>
+  <div class="gallery-mosaic">
+    <div class="gm-item">
+      <img src="https://images.pexels.com/photos/1405528/pexels-photo-1405528.jpeg?auto=compress&cs=tinysrgb&w=700&h=620&fit=crop" alt="Wedding" onerror="this.parentNode.innerHTML='<div class=gm-fallback>💍</div>'">
+      <div class="gm-overlay"><span>Wedding</span><h4>The Grand Ceremony</h4></div>
+    </div>
+    <div class="gm-item">
+      <img src="https://images.pexels.com/photos/587741/pexels-photo-587741.jpeg?auto=compress&cs=tinysrgb&w=500&h=300&fit=crop" alt="Birthday" onerror="this.parentNode.innerHTML='<div class=gm-fallback>🎂</div>'">
+      <div class="gm-overlay"><span>Birthday</span><h4>Surprise Party</h4></div>
+    </div>
+    <div class="gm-item">
+      <img src="https://images.pexels.com/photos/1190298/pexels-photo-1190298.jpeg?auto=compress&cs=tinysrgb&w=500&h=300&fit=crop" alt="Party" onerror="this.parentNode.innerHTML='<div class=gm-fallback>🎊</div>'">
+      <div class="gm-overlay"><span>Celebration</span><h4>New Year Gala</h4></div>
+    </div>
+    <div class="gm-item">
+      <img src="https://images.pexels.com/photos/2774556/pexels-photo-2774556.jpeg?auto=compress&cs=tinysrgb&w=500&h=300&fit=crop" alt="Corporate" onerror="this.parentNode.innerHTML='<div class=gm-fallback>🏢</div>'">
+      <div class="gm-overlay"><span>Corporate</span><h4>Annual Awards Night</h4></div>
+    </div>
+    <div class="gm-item">
+      <img src="https://images.pexels.com/photos/169198/pexels-photo-169198.jpeg?auto=compress&cs=tinysrgb&w=500&h=300&fit=crop" alt="Celebration" onerror="this.parentNode.innerHTML='<div class=gm-fallback>🥂</div>'">
+      <div class="gm-overlay"><span>Anniversary</span><h4>Golden Jubilee</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="sec-header">
+    <div class="sec-tag" style="display:flex;align-items:center;justify-content:center;gap:12px"><span style="width:28px;height:1px;background:var(--gold);display:inline-block"></span>How It Works<span style="width:28px;height:1px;background:var(--gold);display:inline-block"></span></div>
+    <h2>From Dream to <em>Reality</em></h2>
+  </div>
+  <div class="process-grid">
+    <div class="proc-item"><div class="proc-circle">📋</div><h3>Consultation</h3><p>Tell us your vision, date, guest count, and budget. We listen carefully and understand every wish.</p></div>
+    <div class="proc-item"><div class="proc-circle">🎨</div><h3>Design &amp; Plan</h3><p>Our team creates a custom event concept — themes, décor, flow, catering — built just for you.</p></div>
+    <div class="proc-item"><div class="proc-circle">🔧</div><h3>Full Setup</h3><p>We arrive early, set everything up to perfection, and do a full check before your guests arrive.</p></div>
+    <div class="proc-item"><div class="proc-circle">🌟</div><h3>Your Perfect Day</h3><p>Relax and enjoy. Jyovirishthas manages everything so you are fully present in your moment.</p></div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages-section" id="packages">
+  <div class="sec-header">
+    <div class="sec-tag" style="display:flex;align-items:center;justify-content:center;gap:12px"><span style="width:28px;height:1px;background:var(--gold);display:inline-block"></span>Our Packages<span style="width:28px;height:1px;background:var(--gold);display:inline-block"></span></div>
+    <h2>A Package for <em>Every Occasion</em></h2>
+  </div>
+  <div class="pkg-grid">
+    <div class="pkg-card">
+      <div class="pkg-name">Jyovi Starter</div>
+      <div class="pkg-tagline">Intimate Gatherings</div>
+      <div class="pkg-desc">Perfect for close family and friends</div>
+      <ul class="pkg-list">
+        <li>Up to 50 guests</li>
+        <li>Basic theme décor &amp; setup</li>
+        <li>Venue decoration</li>
+        <li>Cake table arrangement</li>
+        <li>1 event coordinator</li>
+      </ul>
+      <a href="#contact" class="btn-border" style="display:block;text-align:center">Enquire Now</a>
+    </div>
+    <div class="pkg-card featured">
+      <div class="pkg-tag">Most Chosen</div>
+      <div class="pkg-name">Jyovi Grand</div>
+      <div class="pkg-tagline">Full Celebration</div>
+      <div class="pkg-desc">Our most popular all-inclusive package</div>
+      <ul class="pkg-list">
+        <li>Up to 200 guests</li>
+        <li>Premium theme décor &amp; florals</li>
+        <li>Photography coordination</li>
+        <li>Catering arrangement</li>
+        <li>Entertainment &amp; music</li>
+        <li>2 dedicated coordinators</li>
+        <li>Full day coverage</li>
+      </ul>
+      <a href="#contact" class="btn-gold" style="display:block;text-align:center">Book Now</a>
+    </div>
+    <div class="pkg-card">
+      <div class="pkg-name">Jyovi Royal</div>
+      <div class="pkg-tagline">Luxury Bespoke</div>
+      <div class="pkg-desc">Fully custom, no limits on grandeur</div>
+      <ul class="pkg-list">
+        <li>Unlimited guests</li>
+        <li>Fully bespoke concept</li>
+        <li>Multi-day events</li>
+        <li>Premium catering team</li>
+        <li>Full photo &amp; video team</li>
+        <li>Dedicated Jyovirishthas team</li>
+      </ul>
+      <a href="#contact" class="btn-border" style="display:block;text-align:center">Let's Talk</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner">
+    <h2>Let's Plan Your <em>Special Day</em></h2>
+    <p>Reach out to Jyovirishthas and let's start turning your celebration vision into something truly magnificent.</p>
+    <div class="contact-form">
+      <input type="text" id="evName" placeholder="Your Full Name">
+      <input type="tel" id="evPhone" placeholder="Phone Number">
+      <input type="email" id="evEmail" placeholder="Email Address" class="full">
+      <select class="full" id="evType"><option value="">Type of Event</option><option>Birthday Party</option><option>Wedding / Engagement</option><option>Baby Shower / Naming</option><option>Corporate Event</option><option>Anniversary</option><option>Graduation</option><option>Other Function</option></select>
+      <input type="date" id="evDate" placeholder="Event Date">
+      <input type="number" id="evGuests" placeholder="Expected Guests">
+      <textarea class="full" id="evNotes" placeholder="Tell us about your dream event — theme, venue, special requests…"></textarea>
+      <button class="btn-gold full" id="evSendBtn" onclick="sendEnquiry()">Send My Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <span class="f-logo">Jyovirishthas <span>Events</span></span>
+      <p class="f-about">Creating extraordinary celebrations for every milestone and occasion. Your happiness is our masterpiece.</p>
+      <div class="f-contact-item">📞 +91 XXXXX XXXXX</div>
+      <div class="f-contact-item">📧 hello@jyovirishthas.com</div>
+      <div class="f-contact-item">📍 Your City, India</div>
+    </div>
+    <div class="f-col"><h4>Services</h4><ul><li><a href="#">Birthdays</a></li><li><a href="#">Weddings</a></li><li><a href="#">Baby Showers</a></li><li><a href="#">Corporate Events</a></li><li><a href="#">Anniversaries</a></li></ul></div>
+    <div class="f-col"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Our Team</a></li><li><a href="#">Gallery</a></li><li><a href="#">Packages</a></li></ul></div>
+    <div class="f-col"><h4>Connect</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="mailto:vishnuvardhan.kr04@gmail.com">Email</a></li><li><a href="#">YouTube</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Jyovirishthas Events. All Rights Reserved.</p>
+    <p>Crafting memories, one celebration at a time ✦</p>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll',()=>{
+    document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+  });
+
+  const EVENTS_EMAIL = 'vishnuvardhan.kr04@gmail.com';
+
+  function sendEnquiry(){
+    const name = document.getElementById('evName').value.trim();
+    const phone = document.getElementById('evPhone').value.trim();
+    const email = document.getElementById('evEmail').value.trim();
+    const type = document.getElementById('evType').value;
+    const date = document.getElementById('evDate').value;
+    const guests = document.getElementById('evGuests').value.trim();
+    const notes = document.getElementById('evNotes').value.trim();
+
+    if(!name){ alert('Please enter your full name.'); return; }
+    if(!phone){ alert('Please enter your phone number.'); return; }
+
+    let msg = `NEW EVENT ENQUIRY — Jyovirishthas Events\n\n`;
+    msg += `Name: ${name}\nPhone: ${phone}\n`;
+    if(email) msg += `Email: ${email}\n`;
+    if(type) msg += `Event Type: ${type}\n`;
+    if(date) msg += `Event Date: ${date}\n`;
+    if(guests) msg += `Expected Guests: ${guests}\n`;
+    if(notes) msg += `\nDetails:\n${notes}\n`;
+    msg += `\nSent from Jyovirishthas Events Website`;
+
+    const subject = encodeURIComponent('Event Enquiry - Jyovirishthas Events');
+    window.location.href = `mailto:${EVENTS_EMAIL}?subject=${subject}&body=${encodeURIComponent(msg)}`;
+
+    const btn = document.getElementById('evSendBtn');
+    btn.textContent = '✓ Enquiry Sent! We will contact you soon.';
+    btn.style.background = '#4CAF50';
+  }
+</script>
+</body>
+</html>
